@@ -11,6 +11,7 @@ import json
 import pickle
 import re
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -25,13 +26,29 @@ import modeling as M  # noqa: E402
 st.set_page_config(page_title="Demo Day to Dead Pool", page_icon="🚀", layout="centered")
 
 
+def saved_with_other_versions(caught):
+    """True if loading the saved model warned that it was made with a different
+    version of scikit-learn or XGBoost. Such a model may give wrong results."""
+    for w in caught:
+        if type(w.message).__name__ == "InconsistentVersionWarning":
+            return True
+        if "older version of XGBoost" in str(w.message):
+            return True
+    return False
+
+
 @st.cache_resource
 def load_model():
-    """Load the saved model. If this computer's library versions cannot open
-    the file, refit the same model from its saved settings (a few seconds)."""
+    """Load the saved model. If it was saved with different library versions
+    than this computer has, refit the same model from its saved settings
+    instead (a few seconds), so the predictions can be trusted."""
     try:
-        with open(ROOT / "models" / "final_model.pkl", "rb") as f:
-            bundle = pickle.load(f)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            with open(ROOT / "models" / "final_model.pkl", "rb") as f:
+                bundle = pickle.load(f)
+        if saved_with_other_versions(caught):
+            raise RuntimeError("saved model comes from other library versions")
         bundle["model"].predict_proba(example_startup(bundle))  # check that it works
         bundle["source"] = "saved model"
         return bundle
