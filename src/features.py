@@ -49,10 +49,16 @@ BAY_AREA_CITIES = [
 MIN_SUBINDUSTRY_SIZE = 20
 
 CATEGORICAL_FEATURES = ["season", "industry", "subindustry"]
-NUMERIC_FEATURES = ["batch_year", "n_tags", "pitch_length"]
+NUMERIC_FEATURES = ["batch_year", "pitch_length"]
+
+# The number of tags is explored in the EDA but not used as a model input:
+# companies that are still running keep adding tags to their profile, so the
+# count partly reflects survival itself.
+EXPLORED_ONLY = ["n_tags"]
 BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"] + [
     f"tag_{tag.lower()}" for tag in TOP_TAGS
 ]
+MODEL_FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
 TARGET = "shut_down"
 
 
@@ -124,7 +130,8 @@ def build_model_table(raw=None):
     df = group_rare_subindustries(filter_batches(add_columns(raw)))
     columns = (
         ["name", "batch", "status"]
-        + CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES + [TARGET]
+        + CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
+        + EXPLORED_ONLY + [TARGET]
     )
     return df[columns].reset_index(drop=True)
 

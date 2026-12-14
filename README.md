@@ -4,7 +4,7 @@
 
 Data Bootcamp final project, Fall 2026.
 
-> Work in progress. The EDA is done. Modeling and the final write-up are next.
+> Work in progress. EDA and modeling are done. The final write-up (`03_final_report.ipynb`) is next.
 
 ## Data
 
@@ -21,8 +21,11 @@ data/raw/          dated snapshot of the YC directory
 data/processed/    cleaned table used by the models
 src/get_data.py    downloads a new snapshot
 src/features.py    cleaning, target and features (shared by all notebooks)
-notebooks/01_eda.ipynb   exploratory data analysis
+src/evaluate.py    scoring, gain and lift helpers
+notebooks/01_eda.ipynb        exploratory data analysis
+notebooks/02_modeling.ipynb   baseline, logistic regression, tree, random forest, XGBoost
 figures/           charts saved by the notebooks
+models/            saved final model
 ```
 
 ## How to run
@@ -30,7 +33,7 @@ figures/           charts saved by the notebooks
 ```bash
 pip install -r requirements.txt
 python src/features.py          # builds data/processed/yc_model_data.csv
-jupyter notebook notebooks/01_eda.ipynb
+jupyter notebook notebooks/01_eda.ipynb   # then 02_modeling.ipynb
 ```
 
 In Google Colab, clone the repo first:
