@@ -9,12 +9,10 @@ Run from the repository root:
 
 import json
 import pickle
-import re
 import sys
 import warnings
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -55,16 +53,17 @@ def load_model():
     except Exception:
         settings = json.loads((ROOT / "models" / "final_settings.json").read_text())
         df = F.build_model_table()
-        model, threshold = M.train_final_model(df, settings["tuned_settings"])
+        model, threshold = M.train_final_model(df, settings["model_name"],
+                                               settings["tuned_settings"])
         return {
             "model": model,
             "model_name": settings["model_name"],
             "threshold": threshold,
-            "base_rate": df[F.TARGET].mean(),
+            "base_rate": float(df[F.TARGET].mean()),
+            "test_precision_top_20": settings["test_precision_top_20"],
             "categories": {c: sorted(df[c].unique()) for c in F.CATEGORICAL_FEATURES},
             "industry_to_subindustry":
                 df.groupby("industry")["subindustry"].unique().apply(sorted).to_dict(),
-            "tags": F.TOP_TAGS,
             "source": "refit from saved settings",
         }
 
@@ -73,37 +72,37 @@ def example_startup(bundle):
     """A one-row table with valid values, used to test the loaded model."""
     industry = bundle["categories"]["industry"][0]
     return make_row(2021, "Summer", industry, bundle["industry_to_subindustry"][industry][0],
-                    True, False, False, [], "Software for small businesses")
+                    True, False, False)
 
 
-def make_row(batch_year, season, industry, subindustry, us_based, bay_area,
-             nonprofit, tags, pitch):
+def make_row(batch_year, season, industry, subindustry, us_based, bay_area, nonprofit):
     """Build the one-row input table in the same format the model was trained on."""
-    pitch = F.clean_pitch(pitch)
     row = {
         "season": season,
         "industry": industry,
         "subindustry": subindustry,
         "batch_year": batch_year,
-        "pitch_length": len(pitch),
         "us_based": int(us_based),
         "bay_area": int(bay_area and us_based),
         "nonprofit": int(nonprofit),
-        F.TEXT_FEATURE: pitch,
     }
-    for tag in F.TOP_TAGS:
-        row[f"tag_{tag.lower()}"] = int(tag in tags)
-    return pd.DataFrame([row])[F.MODEL_FEATURES + [F.TEXT_FEATURE]]
+    return pd.DataFrame([row])[F.MODEL_FEATURES]
 
 
-def pitch_word_effects(model, pitch):
-    """Odds ratios, from the logistic regression inside the ensemble, for the
-    words in the pitch that the model knows."""
-    logit = model.named_estimators_["logit"]
-    odds = pd.Series(np.exp(logit.named_steps["model"].coef_[0]), index=M.clean_names(logit))
-    words = set(re.findall(r"[a-z0-9]+", pitch.lower()))
-    known = [w for w in words if f"word_{w}" in odds.index]
-    return odds[[f"word_{w}" for w in known]].rename(lambda n: n[5:]).sort_values()
+def risk_by_industry(model, bundle, row):
+    """Predicted risk for the same startup placed in each industry."""
+    rows = []
+    for industry in bundle["categories"]["industry"]:
+        if industry == "Unspecified":
+            continue
+        other = row.copy()
+        if industry != row["industry"].iloc[0]:
+            # other industries use their general subindustry (e.g. "Fintech")
+            other["industry"] = industry
+            options = bundle["industry_to_subindustry"][industry]
+            other["subindustry"] = industry if industry in options else options[0]
+        rows.append((industry, float(model.predict_proba(other)[0, 1])))
+    return sorted(rows, key=lambda r: r[1], reverse=True)
 
 
 bundle = load_model()
@@ -144,18 +143,15 @@ st.markdown(
 
 # ---------------------------------------------------------------- examples
 EXAMPLES = {
-    "B2B software": dict(year=2021, season="Summer", industry="B2B",
-                         subindustry="B2B -> Human Resources", us=True, bay=True,
-                         nonprofit=False, tags=["B2B", "SaaS"],
-                         pitch="Payroll and HR software for small businesses"),
-    "Consumer social app": dict(year=2014, season="Winter", industry="Consumer",
-                                subindustry="Consumer -> Social", us=True,
-                                bay=True, nonprofit=False, tags=[],
-                                pitch="A mobile app to share photos with friends"),
-    "Fintech abroad": dict(year=2020, season="Summer", industry="Fintech",
-                           subindustry="Fintech -> Credit and Lending", us=False,
-                           bay=False, nonprofit=False, tags=["Fintech"],
-                           pitch="Credit cards for small businesses in Latin America"),
+    "Fintech startup": dict(year=2019, season="Winter", industry="Fintech",
+                            subindustry="Fintech -> Payments", us=True, bay=False,
+                            nonprofit=False),
+    "Bay Area social app": dict(year=2014, season="Summer", industry="Consumer",
+                                subindustry="Consumer -> Social", us=True, bay=True,
+                                nonprofit=False),
+    "Healthcare abroad": dict(year=2020, season="Summer", industry="Healthcare",
+                              subindustry="Healthcare -> Healthcare IT", us=False, bay=False,
+                              nonprofit=False),
 }
 
 
@@ -166,12 +162,12 @@ def apply_example(name):
         "year": ex["year"], "season": ex["season"], "industry": ex["industry"],
         "subindustry": ex["subindustry"],
         "location": "United States" if ex["us"] else "Outside the US",
-        "bay": ex["bay"], "nonprofit": ex["nonprofit"], "tags": ex["tags"], "pitch": ex["pitch"],
+        "bay": ex["bay"], "nonprofit": ex["nonprofit"],
     })
 
 
 if "year" not in st.session_state:
-    apply_example("B2B software")
+    apply_example("Fintech startup")
 
 # ---------------------------------------------------------------- header
 st.title("Demo Day to Dead Pool")
@@ -190,14 +186,15 @@ for col, name in zip(ex_cols[1:4], EXAMPLES):
 with st.sidebar:
     st.header("About")
     st.write(
-        "Trained on **3,054 YC startups** from the 2010-2021 batches, using YC's "
+        "Trained on **3,002 YC startups** from the 2010-2021 batches, using YC's "
         "public directory (snapshot of Dec 13, 2026)."
     )
     st.metric("Average shut-down rate", f"{base_rate:.1%}")
     st.write(
-        "The model averages a logistic regression that reads the pitch, a random "
-        "forest and XGBoost. It ranks startups about **1.5-1.7x better than chance**, "
-        "but it cannot say which single company will fail."
+        "The model averages logistic regression, a random forest and XGBoost, using "
+        "only facts fixed at launch: batch, industry and location. It ranks startups "
+        "about **1.35-1.65x better than chance**, but it cannot say which single "
+        "company will fail."
     )
     st.caption(f"Model: {bundle['model_name']} ({bundle['source']})")
 
@@ -207,8 +204,6 @@ left, right = st.columns([1.15, 1], gap="large")
 with left:
     with st.container(border=True):
         st.subheader("The startup")
-        pitch = st.text_input("One-line pitch (up to 70 characters)", key="pitch", max_chars=70)
-
         c1, c2 = st.columns(2)
         industry = c1.selectbox("Industry", industries, key="industry")
         subindustries = bundle["industry_to_subindustry"][industry]
@@ -223,22 +218,26 @@ with left:
 
         c5, c6 = st.columns(2)
         location = c5.radio("Headquarters", ["United States", "Outside the US"],
-                            key="location", horizontal=True)
+                            key="location")
         us_based = location == "United States"
         bay_area = c6.checkbox("San Francisco Bay Area", key="bay", disabled=not us_based)
         nonprofit = c6.checkbox("Nonprofit", key="nonprofit")
 
-        tags = st.multiselect("Tags", bundle["tags"], key="tags")
+        st.markdown(
+            '<p class="muted">Tags and the one-line pitch are not inputs: founders keep '
+            "editing them after launch, so they partly reveal whether the company "
+            "survived.</p>",
+            unsafe_allow_html=True,
+        )
 
 # ---------------------------------------------------------------- prediction
-row = make_row(batch_year, season, industry, subindustry, us_based, bay_area,
-               nonprofit, tags, pitch)
+row = make_row(batch_year, season, industry, subindustry, us_based, bay_area, nonprofit)
 risk = float(model.predict_proba(row)[0, 1])
 
 if risk >= threshold:
     color, badge = "#ef5350", "In the riskiest 20%"
     verdict = ("This profile is in the riskiest 20% of YC startups. In testing, "
-               "about 43% of startups flagged this way shut down.")
+               f"{bundle['test_precision_top_20']:.0%} of startups flagged this way shut down.")
 elif risk > base_rate:
     color, badge = "#ffb300", "Above average"
     verdict = "Riskier than the average YC startup, but below the riskiest-20% cut-off."
@@ -276,31 +275,34 @@ with right:
         )
         st.write(verdict)
 
-        effects = pitch_word_effects(model, pitch)
-        if len(effects):
-            st.markdown("**Pitch words the model knows**")
-            chips = "".join(
-                f'<span class="chip {"chip-up" if v > 1 else "chip-down"}">'
-                f'{w} {"↑" if v > 1 else "↓"} {v:.2f}</span>'
-                for w, v in effects.sort_values(ascending=False).items()
+        st.markdown("**The same startup in other industries**")
+        bars = ""
+        for name, p in risk_by_industry(model, bundle, row):
+            bold = "font-weight:700;" if name == industry else ""
+            bars += (
+                f'<div style="display:flex; align-items:center; margin:0.15rem 0; {bold}">'
+                f'<div style="width:9.5rem; font-size:0.85rem">{name}</div>'
+                f'<div style="flex:1; background:#2a2e37; border-radius:4px; height:10px">'
+                f'<div style="width:{min(p / 0.8, 1) * 100:.0f}%; height:10px; border-radius:4px; '
+                f'background:{"#ef5350" if p >= threshold else "#ffb300" if p > base_rate else "#66bb6a"}"></div></div>'
+                f'<div style="width:3rem; text-align:right; font-size:0.85rem">{p:.0%}</div></div>'
             )
-            st.markdown(chips, unsafe_allow_html=True)
-            st.markdown('<p class="muted">↑ raises risk, ↓ lowers it. The number is the odds '
-                        "ratio from the logistic regression inside the model.</p>",
-                        unsafe_allow_html=True)
-        else:
-            st.markdown('<p class="muted">None of the pitch words are in the model\'s '
-                        "vocabulary, so only the other inputs count.</p>",
-                        unsafe_allow_html=True)
+        st.markdown(bars, unsafe_allow_html=True)
+        st.markdown('<p class="muted">Same batch, season and location. Your industry keeps its '
+                    "subindustry; the others use their general one. Industry is the input "
+                    "the model relies on most.</p>",
+                    unsafe_allow_html=True)
 
     with st.expander("How this works"):
         st.write(
             "A startup counts as shut down if YC lists it as Inactive. Inputs are only "
-            "facts known at launch. Fields that describe the company today, such as team "
-            "size or hiring, were left out because they give the answer away. Batch years "
-            "are limited to 2010-2021, the years the model was trained on."
+            "facts fixed at launch. Fields that describe the company today, such as team "
+            "size, hiring, tags or the pitch, were left out because they partly give the "
+            "answer away. Batch years are limited to 2010-2021, the years the model was "
+            "trained on; newer batches look safer partly because they have had less time "
+            "to fail."
         )
         st.write(
             "This is a screening tool for deciding where to look first, not a verdict. "
-            "Funding, founders and traction matter more than anything in this data."
+            "Funding, founders and traction are not in this data at all."
         )

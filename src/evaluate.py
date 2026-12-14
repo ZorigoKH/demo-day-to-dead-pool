@@ -13,17 +13,26 @@ from sklearn.metrics import accuracy_score, log_loss, precision_score, recall_sc
 
 
 def gain_lift_at_fraction(y_true, probability, fraction=0.20):
-    """Gain and lift when we flag the riskiest `fraction` of startups."""
-    ranked = pd.DataFrame({
-        "actual": np.asarray(y_true, dtype=int),
-        "probability": np.asarray(probability),
-    }).sort_values("probability", ascending=False)
+    """Gain and lift when we flag the riskiest `fraction` of startups.
 
-    n_flagged = max(1, int(np.ceil(fraction * len(ranked))))
-    flagged = ranked.iloc[:n_flagged]
-    gain = flagged["actual"].sum() / ranked["actual"].sum()
-    lift = gain / (n_flagged / len(ranked))
-    return gain, lift
+    Startups with exactly the same predicted risk are treated as a group: if
+    the 20% line falls inside a group, each member counts in proportion, so a
+    model that gives everyone the same score gets a lift of exactly 1.
+    """
+    y_true = np.asarray(y_true, dtype=float)
+    probability = np.round(np.asarray(probability, dtype=float), 6)
+    n_flagged = fraction * len(y_true)
+    caught, taken = 0.0, 0.0
+    for p in np.sort(np.unique(probability))[::-1]:
+        group = probability == p
+        size = group.sum()
+        share = min(1.0, (n_flagged - taken) / size)
+        caught += share * y_true[group].sum()
+        taken += share * size
+        if taken >= n_flagged:
+            break
+    gain = caught / y_true.sum()
+    return gain, gain / fraction
 
 
 def score_model(name, model, X_train, y_train, X_test, y_test, threshold=0.5):
@@ -75,4 +84,30 @@ def plot_gain_and_lift(y_true, probabilities, ax_gain, ax_lift):
     ax_lift.set_ylabel("Lift (times better than random)")
     ax_lift.set_title("Lift")
     ax_lift.set_xlim(5, 100)
+    ax_lift.set_ylim(0, 2.5)
     return ax_gain, ax_lift
+
+
+def bootstrap_ci(y_true, probability, baseline_probability, n_boot=1000, seed=42):
+    """95% bootstrap intervals for lift at 20% and for the log-loss improvement
+    over the baseline, by resampling test startups with replacement."""
+    rng = np.random.default_rng(seed)
+    y_true = np.asarray(y_true, dtype=int)
+    probability = np.asarray(probability)
+    baseline_probability = np.asarray(baseline_probability)
+    lifts, gains = [], []
+    for _ in range(n_boot):
+        idx = rng.integers(0, len(y_true), len(y_true))
+        if y_true[idx].sum() == 0:
+            continue
+        lifts.append(gain_lift_at_fraction(y_true[idx], probability[idx])[1])
+        gains.append(log_loss(y_true[idx], baseline_probability[idx], labels=[0, 1])
+                     - log_loss(y_true[idx], probability[idx], labels=[0, 1]))
+    return {
+        "lift_at_20": gain_lift_at_fraction(y_true, probability)[1],
+        "lift_low": np.percentile(lifts, 2.5),
+        "lift_high": np.percentile(lifts, 97.5),
+        "log_loss_gain": log_loss(y_true, baseline_probability) - log_loss(y_true, probability),
+        "gain_low": np.percentile(gains, 2.5),
+        "gain_high": np.percentile(gains, 97.5),
+    }

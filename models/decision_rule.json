@@ -1,0 +1,10 @@
+{
+  "threshold": 0.34208306331257377,
+  "flagged": 108,
+  "flagged_share": 0.17970049916805325,
+  "precision": 0.37037037037037035,
+  "caught": 40,
+  "shut_downs": 156,
+  "recall": 0.2564102564102564,
+  "flagged_survived": 68
+}

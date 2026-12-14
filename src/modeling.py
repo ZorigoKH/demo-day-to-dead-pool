@@ -6,7 +6,7 @@ from sklearn.compose import make_column_transformer
 from sklearn.ensemble import RandomForestClassifier, VotingClassifier
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from xgboost import XGBClassifier
@@ -14,6 +14,7 @@ from xgboost import XGBClassifier
 import features as F
 
 SEED = 42
+FOLDS = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
 
 # Fixed settings for each model; the tuned settings are added on top.
 LOGIT_BASE = dict(max_iter=3000)
@@ -52,32 +53,49 @@ def clean_names(pipe):
             else "word_" + n.split("__", 1)[1] for n in names]
 
 
-def make_ensemble(tuned, numeric=F.NUMERIC_FEATURES, flags=F.BINARY_FEATURES):
-    """Soft-voting ensemble: logistic regression with pitch words, random forest,
-    and XGBoost with pitch words. `tuned` holds each model's tuned settings, e.g.
-    {'logit': {'C': 0.1}, 'forest': {...}, 'xgb': {...}}.
+def make_model(kind, tuned):
+    """Build one of the model types on the fixed launch facts, with tuned settings.
+
+    kind: 'Logistic regression', 'Random forest', 'XGBoost', or 'Ensemble'
+    (for 'Ensemble', tuned holds the settings of the three single models).
     """
-    return VotingClassifier([
-        ("logit", make_pipeline(LogisticRegression(**LOGIT_BASE, **tuned["logit"]),
-                                numeric=numeric, flags=flags, scale=True, text=True)),
-        ("forest", make_pipeline(RandomForestClassifier(**FOREST_BASE, **tuned["forest"]),
-                                 numeric=numeric, flags=flags, scale=False)),
-        ("xgb", make_pipeline(XGBClassifier(**XGB_BASE, **tuned["xgb"]),
-                              numeric=numeric, flags=flags, scale=False, text=True)),
-    ], voting="soft")
+    if kind == "Logistic regression":
+        return make_pipeline(LogisticRegression(**LOGIT_BASE, **tuned), scale=True)
+    if kind == "Random forest":
+        return make_pipeline(RandomForestClassifier(**FOREST_BASE, **tuned), scale=False)
+    if kind == "XGBoost":
+        return make_pipeline(XGBClassifier(**XGB_BASE, **tuned), scale=False)
+    if kind == "Ensemble":
+        return VotingClassifier([
+            ("logit", make_model("Logistic regression", tuned["Logistic regression"])),
+            ("forest", make_model("Random forest", tuned["Random forest"])),
+            ("xgb", make_model("XGBoost", tuned["XGBoost"])),
+        ], voting="soft")
+    raise ValueError(f"unknown model type: {kind}")
 
 
 def split(df):
     """The same 80/20 stratified split used in the modeling notebook."""
-    X = df[F.MODEL_FEATURES + [F.TEXT_FEATURE]]
+    X = df[F.MODEL_FEATURES]
     y = df[F.TARGET]
     return train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
 
 
-def train_final_model(df, tuned):
-    """Refit the final ensemble on the training split and return it with its
-    20% cut-off (the predicted risk above which 20% of training startups fall)."""
+def top_20_cutoff(kind, tuned, X_train, y_train):
+    """The predicted risk above which 20% of training startups fall.
+
+    It uses cross-validated (out-of-fold) predictions, so each startup is scored
+    by a model that did not see it. Predictions on the training rows themselves
+    are overconfident and would flag fewer than 20% of new startups.
+    """
+    oof = cross_val_predict(make_model(kind, tuned), X_train, y_train,
+                            cv=FOLDS, method="predict_proba")[:, 1]
+    return float(np.quantile(oof, 0.80))
+
+
+def train_final_model(df, kind, tuned):
+    """Refit the final model on the training split and return it with its
+    riskiest-20% cut-off."""
     X_train, _, y_train, _ = split(df)
-    model = make_ensemble(tuned).fit(X_train, y_train)
-    threshold = float(np.quantile(model.predict_proba(X_train)[:, 1], 0.80))
-    return model, threshold
+    model = make_model(kind, tuned).fit(X_train, y_train)
+    return model, top_20_cutoff(kind, tuned, X_train, y_train)

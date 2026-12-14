@@ -1,19 +1,19 @@
 {
-  "model_name": "Ensemble (logit + forest + XGBoost)",
+  "model_name": "Ensemble",
   "tuned_settings": {
-    "logit": {
+    "Logistic regression": {
       "C": 0.1
     },
-    "forest": {
+    "Random forest": {
       "max_depth": 12,
       "min_samples_leaf": 5
     },
-    "xgb": {
-      "learning_rate": 0.02,
-      "max_depth": 4,
-      "min_child_weight": 1,
+    "XGBoost": {
+      "learning_rate": 0.03,
+      "max_depth": 2,
       "n_estimators": 300
     }
   },
-  "threshold": 0.3644301324703354
+  "threshold": 0.34208306331257377,
+  "test_precision_top_20": 0.37037037037037035
 }

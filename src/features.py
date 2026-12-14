@@ -4,10 +4,11 @@ One row = one Y Combinator startup.
 Target: shut_down = 1 if the YC directory lists the company as Inactive,
         0 if it is Active, Acquired or Public.
 
-We only use facts that were known when the startup finished YC (its batch,
-industry, location and tags). Fields that describe the company today, such
-as team size or whether it is hiring, would give the answer away, so they
-are listed in LEAKY_COLUMNS and never used as inputs.
+The model only uses facts fixed when the startup finished YC: its batch,
+industry and location. Fields that describe the company today, such as team
+size or whether it is hiring, would give the answer away, so they are listed
+in LEAKY_COLUMNS and never used. Tags and the one-line pitch are also left out
+of the model, because companies that are still running keep editing them.
 """
 
 import json
@@ -35,6 +36,7 @@ LEAKY_COLUMNS = {
     "stage": "Today's stage (Early or Growth), set after launch.",
     "top_company": "YC's current list of top companies.",
     "former_names": "A rename usually happens after launch.",
+    "tags and pitch": "Edited after launch by companies that are still running.",
 }
 
 # Most common tags in the 2010-2021 batches that describe the business model.
@@ -49,18 +51,21 @@ BAY_AREA_CITIES = [
 # Subindustries with fewer startups than this are grouped as "Other".
 MIN_SUBINDUSTRY_SIZE = 20
 
+# Model inputs: facts fixed when the startup went through YC.
 CATEGORICAL_FEATURES = ["season", "industry", "subindustry"]
-NUMERIC_FEATURES = ["batch_year", "pitch_length"]
-
-# The number of tags is explored in the EDA but not used as a model input:
-# companies that are still running keep adding tags to their profile, so the
-# count partly reflects survival itself.
-EXPLORED_ONLY = ["n_tags"]
-BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"] + [
-    f"tag_{tag.lower()}" for tag in TOP_TAGS
-]
+NUMERIC_FEATURES = ["batch_year"]
+BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"]
 MODEL_FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
-TEXT_FEATURE = "pitch"   # the one-line pitch, used as words by some models
+
+# Profile fields that founders keep editing after launch. Companies that are
+# still running update their tags and pitch (for example, adding "AI"), while
+# dead companies never do, so these fields partly reflect survival itself.
+# They are explored in the EDA and tested in the modeling notebook, but they
+# are not inputs to the final model.
+TAG_FEATURES = [f"tag_{tag.lower()}" for tag in TOP_TAGS]
+TEXT_FEATURE = "pitch"
+PROFILE_FEATURES = TAG_FEATURES + ["n_tags", "pitch_length", TEXT_FEATURE]
+
 TARGET = "shut_down"
 
 
@@ -77,7 +82,7 @@ def load_raw(path=SNAPSHOT_PATH):
 # "Acquired by Dropbox in 2014". That text gives the answer away, so we cut
 # the pitch at the first outcome phrase.
 OUTCOME_PHRASES = re.compile(
-    r"[\s(\[\-;.,]*\b(acquired|acquisition|exited|sold to|now part of|shut down|formerly)\b.*$",
+    r"[\s(\[\-;.,]*\b(acquired|acquisition by|exited|sold to|now part of|shut down|formerly)\b.*$",
     flags=re.IGNORECASE | re.DOTALL,
 )
 
@@ -142,15 +147,26 @@ def group_rare_subindustries(df, min_size=MIN_SUBINDUSTRY_SIZE):
     return df
 
 
+def drop_missing_location(df):
+    """Remove startups with no listed location.
+
+    A missing location is a sign of a stale profile: it is far more common
+    among inactive companies, so coding it as "outside the US" would leak the
+    answer. These rows (under 2% of the sample) are left out instead.
+    """
+    has_location = df["all_locations"].fillna("").str.strip() != ""
+    return df[has_location].copy()
+
+
 def build_model_table(raw=None):
     """Return the cleaned table: one row per startup, features plus target."""
     if raw is None:
         raw = load_raw()
-    df = group_rare_subindustries(filter_batches(add_columns(raw)))
+    df = filter_batches(add_columns(raw))
+    df = group_rare_subindustries(drop_missing_location(df))
     columns = (
-        ["name", "batch", "status"]
-        + CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
-        + [TEXT_FEATURE] + EXPLORED_ONLY + [TARGET]
+        ["id", "name", "batch", "status"]
+        + MODEL_FEATURES + PROFILE_FEATURES + [TARGET]
     )
     return df[columns].reset_index(drop=True)
 
