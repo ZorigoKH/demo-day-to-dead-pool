@@ -36,12 +36,14 @@ data/raw/                     dated snapshot of the YC directory (Dec 13, 2026)
 data/processed/               cleaned table used by the models
 src/get_data.py               downloads a new snapshot
 src/features.py               cleaning, target and features (shared by all notebooks)
+src/modeling.py               preprocessing, pipelines and the final ensemble
 src/evaluate.py               scoring, gain and lift helpers
 notebooks/01_eda.ipynb        exploratory data analysis
 notebooks/02_modeling.ipynb   model training, comparison, interpretation, robustness checks
 notebooks/03_final_report.ipynb   full write-up
 figures/                      charts saved by the notebooks
-models/                       final model and result tables
+models/                       final model, its settings, and result tables
+app/app.py                    Streamlit app
 ```
 
 ## Data
@@ -57,6 +59,16 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/01_eda.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/02_modeling.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/03_final_report.ipynb
 ```
+
+## Streamlit app
+
+Describe a startup as it looked on Demo Day (batch, industry, location, tags, one-line pitch) and the app shows its estimated shut-down risk, whether it falls in the riskiest 20%, and which pitch words push the risk up or down.
+
+```bash
+streamlit run app/app.py
+```
+
+The app loads `models/final_model.pkl`. If your library versions cannot open that file, it refits the same model from `models/final_settings.json`, which takes a few seconds.
 
 In Google Colab, clone the repo first, then open a notebook from the `notebooks` folder:
 

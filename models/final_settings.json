@@ -1,0 +1,19 @@
+{
+  "model_name": "Ensemble (logit + forest + XGBoost)",
+  "tuned_settings": {
+    "logit": {
+      "C": 0.1
+    },
+    "forest": {
+      "max_depth": 12,
+      "min_samples_leaf": 5
+    },
+    "xgb": {
+      "learning_rate": 0.02,
+      "max_depth": 4,
+      "min_child_weight": 1,
+      "n_estimators": 300
+    }
+  },
+  "threshold": 0.3644301324703354
+}
