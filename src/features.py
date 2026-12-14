@@ -1,0 +1,137 @@
+"""Cleaning, target and feature code shared by every notebook.
+
+One row = one Y Combinator startup.
+Target: shut_down = 1 if the YC directory lists the company as Inactive,
+        0 if it is Active, Acquired or Public.
+
+We only use facts that were known when the startup finished YC (its batch,
+industry, location and tags). Fields that describe the company today, such
+as team size or whether it is hiring, would give the answer away, so they
+are listed in LEAKY_COLUMNS and never used as inputs.
+"""
+
+import json
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT_PATH = ROOT / "data" / "raw" / "yc_companies_2026-12-13.json"
+SNAPSHOT_URL = (
+    "https://raw.githubusercontent.com/ZorigoKH/demo-day-to-dead-pool/main/"
+    "data/raw/yc_companies_2026-12-13.json"
+)
+PROCESSED_PATH = ROOT / "data" / "processed" / "yc_model_data.csv"
+
+# Batches with at least five years of follow-up by December 2026.
+FIRST_YEAR = 2010
+LAST_YEAR = 2021
+
+# Fields left out of the model, and why. Shown in the write-up.
+LEAKY_COLUMNS = {
+    "isHiring": "No inactive company is hiring, so it reveals the answer.",
+    "team_size": "Today's head count, not the size at launch.",
+    "stage": "Today's stage (Early or Growth), set after launch.",
+    "top_company": "YC's current list of top companies.",
+    "former_names": "A rename usually happens after launch.",
+}
+
+# Most common tags in the 2010-2021 batches that describe the business model.
+TOP_TAGS = ["B2B", "SaaS", "Fintech", "Marketplace", "Hardware", "Consumer", "Healthcare"]
+
+BAY_AREA_CITIES = [
+    "San Francisco", "Palo Alto", "Mountain View", "Menlo Park", "Redwood City",
+    "San Mateo", "Burlingame", "South San Francisco", "Oakland", "Berkeley",
+    "Emeryville", "San Jose", "Sunnyvale", "Santa Clara", "Cupertino", "Los Altos",
+]
+
+# Subindustries with fewer startups than this are grouped as "Other".
+MIN_SUBINDUSTRY_SIZE = 20
+
+CATEGORICAL_FEATURES = ["season", "industry", "subindustry"]
+NUMERIC_FEATURES = ["batch_year", "n_tags", "pitch_length"]
+BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"] + [
+    f"tag_{tag.lower()}" for tag in TOP_TAGS
+]
+TARGET = "shut_down"
+
+
+def load_raw(path=SNAPSHOT_PATH):
+    """Read the saved snapshot; fall back to the copy on GitHub (for Colab)."""
+    path = Path(path)
+    if path.exists():
+        with open(path) as f:
+            return pd.DataFrame(json.load(f))
+    return pd.read_json(SNAPSHOT_URL)
+
+
+def first_location(locations):
+    """Return the first listed location, which is the company's headquarters."""
+    if not isinstance(locations, str) or not locations.strip():
+        return ""
+    return locations.split(";")[0].strip()
+
+
+def add_columns(raw):
+    """Add batch, target and launch-time feature columns to the raw table."""
+    df = raw.copy()
+
+    # "Summer 2015" -> season "Summer", batch_year 2015
+    df["season"] = df["batch"].str.split().str[0]
+    df["batch_year"] = pd.to_numeric(df["batch"].str.split().str[-1], errors="coerce")
+
+    df[TARGET] = (df["status"] == "Inactive").astype(int)
+
+    # location of the headquarters
+    hq = df["all_locations"].apply(first_location)
+    df["us_based"] = hq.str.endswith("USA").astype(int)
+    df["bay_area"] = hq.str.contains("|".join(BAY_AREA_CITIES)).astype(int)
+
+    df["nonprofit"] = df["nonprofit"].astype(int)
+
+    # tags: how many, and flags for the common ones
+    tags = df["tags"].apply(lambda t: t if isinstance(t, list) else [])
+    df["n_tags"] = tags.apply(len)
+    for tag in TOP_TAGS:
+        df[f"tag_{tag.lower()}"] = tags.apply(lambda t, tag=tag: int(tag in t))
+
+    # length of the one-line pitch, in characters
+    df["pitch_length"] = df["one_liner"].fillna("").str.len()
+    return df
+
+
+def filter_batches(df, first_year=FIRST_YEAR, last_year=LAST_YEAR):
+    """Keep startups from batches that have had time to fail or survive."""
+    keep = df["batch_year"].between(first_year, last_year)
+    df = df[keep].copy()
+    df["batch_year"] = df["batch_year"].astype(int)
+    return df
+
+
+def group_rare_subindustries(df, min_size=MIN_SUBINDUSTRY_SIZE):
+    """Replace small subindustries with 'Other' so each category has enough data."""
+    df = df.copy()
+    counts = df["subindustry"].value_counts()
+    rare = counts[counts < min_size].index
+    df.loc[df["subindustry"].isin(rare), "subindustry"] = "Other"
+    return df
+
+
+def build_model_table(raw=None):
+    """Return the cleaned table: one row per startup, features plus target."""
+    if raw is None:
+        raw = load_raw()
+    df = group_rare_subindustries(filter_batches(add_columns(raw)))
+    columns = (
+        ["name", "batch", "status"]
+        + CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES + [TARGET]
+    )
+    return df[columns].reset_index(drop=True)
+
+
+if __name__ == "__main__":
+    table = build_model_table()
+    PROCESSED_PATH.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(PROCESSED_PATH, index=False)
+    print(f"Saved {PROCESSED_PATH}: {len(table)} startups, "
+          f"{table[TARGET].mean():.1%} shut down")
