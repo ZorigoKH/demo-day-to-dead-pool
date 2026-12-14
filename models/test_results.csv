@@ -1,0 +1,9 @@
+model,train_accuracy,test_accuracy,precision,recall,log_loss,gain_at_20,lift_at_20
+Baseline,0.732,0.732,0.0,0.0,9.675,0.201,1.0
+Logistic regression,0.735,0.732,0.5,0.067,0.548,0.323,1.605
+Decision tree,0.738,0.73,0.488,0.122,0.57,0.274,1.363
+Random forest,0.752,0.722,0.25,0.018,0.553,0.317,1.575
+XGBoost,0.751,0.733,0.526,0.061,0.559,0.299,1.484
+Logistic regression + words,0.749,0.723,0.4,0.061,0.545,0.323,1.605
+"XGBoost + words, wider search",0.763,0.72,0.37,0.061,0.554,0.305,1.514
+Ensemble (logit + forest + XGBoost),0.754,0.72,0.316,0.037,0.547,0.311,1.545

@@ -1,0 +1,3 @@
+model,test_accuracy,log_loss,gain_at_20,lift_at_20
+Final model,0.775,0.527,0.337,1.68
+XGBoost (no words),0.774,0.532,0.304,1.52

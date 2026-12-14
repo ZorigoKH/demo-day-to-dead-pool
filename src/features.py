@@ -11,6 +11,7 @@ are listed in LEAKY_COLUMNS and never used as inputs.
 """
 
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -59,6 +60,7 @@ BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"] + [
     f"tag_{tag.lower()}" for tag in TOP_TAGS
 ]
 MODEL_FEATURES = CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
+TEXT_FEATURE = "pitch"   # the one-line pitch, used as words by some models
 TARGET = "shut_down"
 
 
@@ -69,6 +71,22 @@ def load_raw(path=SNAPSHOT_PATH):
         with open(path) as f:
             return pd.DataFrame(json.load(f))
     return pd.read_json(SNAPSHOT_URL)
+
+
+# Some pitches were edited after launch to report an outcome, for example
+# "Acquired by Dropbox in 2014". That text gives the answer away, so we cut
+# the pitch at the first outcome phrase.
+OUTCOME_PHRASES = re.compile(
+    r"[\s(\[\-;.,]*\b(acquired|acquisition|exited|sold to|now part of|shut down|formerly)\b.*$",
+    flags=re.IGNORECASE | re.DOTALL,
+)
+
+
+def clean_pitch(text):
+    """Return the one-line pitch with any outcome phrase removed."""
+    if not isinstance(text, str):
+        return ""
+    return OUTCOME_PHRASES.sub("", text).strip()
 
 
 def first_location(locations):
@@ -101,8 +119,9 @@ def add_columns(raw):
     for tag in TOP_TAGS:
         df[f"tag_{tag.lower()}"] = tags.apply(lambda t, tag=tag: int(tag in t))
 
-    # length of the one-line pitch, in characters
-    df["pitch_length"] = df["one_liner"].fillna("").str.len()
+    # the one-line pitch and its length, in characters
+    df[TEXT_FEATURE] = df["one_liner"].apply(clean_pitch)
+    df["pitch_length"] = df[TEXT_FEATURE].str.len()
     return df
 
 
@@ -131,7 +150,7 @@ def build_model_table(raw=None):
     columns = (
         ["name", "batch", "status"]
         + CATEGORICAL_FEATURES + NUMERIC_FEATURES + BINARY_FEATURES
-        + EXPLORED_ONLY + [TARGET]
+        + [TEXT_FEATURE] + EXPLORED_ONLY + [TARGET]
     )
     return df[columns].reset_index(drop=True)
 
