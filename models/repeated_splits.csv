@@ -1,0 +1,4 @@
+,main split (seed 42),mean of 20 other splits,lowest,highest,splits better than baseline/random
+log_loss_gain,0.027,0.023,-0.003,0.035,19
+lift_pooled,1.677,1.643,1.335,1.871,20
+lift_within_year,1.694,1.426,1.04,1.677,20

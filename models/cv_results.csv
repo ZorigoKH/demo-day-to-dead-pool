@@ -1,0 +1,8 @@
+model,cv_log_loss,cv_lift_pooled,cv_lift_within_year,best_settings
+Baseline,0.5717,1.0,1.0,{}
+Logistic regression,0.5469,1.6327,1.4678,{'C': 0.1}
+Decision tree,0.5524,1.5506,1.4265,"{'max_depth': 2, 'min_samples_leaf': 5}"
+Random forest,0.5477,1.5922,1.4647,"{'max_depth': 12, 'min_samples_leaf': 5}"
+XGBoost,0.5456,1.6555,1.4751,"{'max_depth': 3, 'n_estimators': 200}"
+Year only (reference),0.5631,1.3539,1.0,batch year only
+Ensemble,0.5458,1.653,1.4673,average of the three tuned models

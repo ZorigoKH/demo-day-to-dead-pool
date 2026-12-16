@@ -19,8 +19,10 @@ FOLDS = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
 # Fixed settings for each model; the tuned settings are added on top.
 LOGIT_BASE = dict(max_iter=3000)
 FOREST_BASE = dict(n_estimators=300, random_state=SEED, n_jobs=-1)
-XGB_BASE = dict(eval_metric="logloss", subsample=0.8, colsample_bytree=0.8,
-                random_state=SEED, n_jobs=-1)
+# XGBoost's learning rate is fixed: the learning rate and the number of trees
+# roughly trade off, so only the number of trees (and depth) is tuned.
+XGB_BASE = dict(eval_metric="logloss", learning_rate=0.03, subsample=0.8,
+                colsample_bytree=0.8, random_state=SEED, n_jobs=-1)
 
 
 def make_preprocessor(numeric=F.NUMERIC_FEATURES, flags=F.BINARY_FEATURES,
@@ -81,8 +83,20 @@ def split(df):
     return train_test_split(X, y, test_size=0.2, stratify=y, random_state=SEED)
 
 
-def top_20_cutoff(kind, tuned, X_train, y_train):
-    """The predicted risk above which 20% of training startups fall.
+def make_year_only_model():
+    """A reference model that knows only the batch year.
+
+    It shows how much of a pooled ranking comes from batch year alone: older
+    batches have had more time to fail. Inside one batch year it cannot rank
+    startups at all.
+    """
+    prep = make_column_transformer((StandardScaler(), ["batch_year"]))
+    return Pipeline([("prep", prep), ("model", LogisticRegression(**LOGIT_BASE))])
+
+
+def top_20_cutoffs_by_year(kind, tuned, X_train, y_train):
+    """For each batch year, the predicted risk above which the riskiest 20% of
+    that year's training startups fall.
 
     It uses cross-validated (out-of-fold) predictions, so each startup is scored
     by a model that did not see it. Predictions on the training rows themselves
@@ -90,12 +104,20 @@ def top_20_cutoff(kind, tuned, X_train, y_train):
     """
     oof = cross_val_predict(make_model(kind, tuned), X_train, y_train,
                             cv=FOLDS, method="predict_proba")[:, 1]
-    return float(np.quantile(oof, 0.80))
+    oof = pd.Series(oof, index=X_train.index)
+    return {int(year): float(np.quantile(risk, 0.80))
+            for year, risk in oof.groupby(X_train["batch_year"])}
 
 
 def train_final_model(df, kind, tuned):
     """Refit the final model on the training split and return it with its
-    riskiest-20% cut-off."""
+    riskiest-20% cut-off for each batch year."""
     X_train, _, y_train, _ = split(df)
     model = make_model(kind, tuned).fit(X_train, y_train)
-    return model, top_20_cutoff(kind, tuned, X_train, y_train)
+    return model, top_20_cutoffs_by_year(kind, tuned, X_train, y_train)
+
+
+def subindustries_by_industry(df):
+    """For each industry, its subindustries ordered from most to least common."""
+    return {industry: list(group.value_counts().index)
+            for industry, group in df.groupby("industry")["subindustry"]}

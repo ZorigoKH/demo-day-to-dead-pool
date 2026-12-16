@@ -1,5 +1,5 @@
-inputs,cv_log_loss,cv_lift_at_20
-Fixed launch facts (final inputs),0.5427,1.6361
-+ tags,0.5356,1.657
-+ tags + pitch words,0.5326,1.6747
-+ tags + pitch words + tag count,0.5282,1.7649
+inputs,cv_log_loss,cv_lift_pooled,cv_lift_within_year
+Fixed launch facts (final inputs),0.5456,1.6555,1.4751
++ tags,0.5394,1.6992,1.5362
++ tags + pitch words,0.5394,1.7374,1.4932
++ tags + pitch words + tag count,0.5329,1.8354,1.5957

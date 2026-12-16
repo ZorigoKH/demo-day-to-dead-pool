@@ -1,19 +1,7 @@
 {
-  "model_name": "Ensemble",
+  "model_name": "XGBoost",
   "tuned_settings": {
-    "Logistic regression": {
-      "C": 0.1
-    },
-    "Random forest": {
-      "max_depth": 12,
-      "min_samples_leaf": 5
-    },
-    "XGBoost": {
-      "learning_rate": 0.03,
-      "max_depth": 2,
-      "n_estimators": 300
-    }
-  },
-  "threshold": 0.34208306331257377,
-  "test_precision_top_20": 0.37037037037037035
+    "max_depth": 3,
+    "n_estimators": 200
+  }
 }

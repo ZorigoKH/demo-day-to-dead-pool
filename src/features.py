@@ -39,13 +39,17 @@ LEAKY_COLUMNS = {
     "tags and pitch": "Edited after launch by companies that are still running.",
 }
 
-# Most common tags in the 2010-2021 batches that describe the business model.
+# Common tags that describe the business model. Trend words such as "AI" are left
+# out on purpose: they say more about when a profile was last edited.
 TOP_TAGS = ["B2B", "SaaS", "Fintech", "Marketplace", "Hardware", "Consumer", "Healthcare"]
 
 BAY_AREA_CITIES = [
     "San Francisco", "Palo Alto", "Mountain View", "Menlo Park", "Redwood City",
     "San Mateo", "Burlingame", "South San Francisco", "Oakland", "Berkeley",
     "Emeryville", "San Jose", "Sunnyvale", "Santa Clara", "Cupertino", "Los Altos",
+    "Milpitas", "Los Gatos", "Livermore", "Brisbane", "Fremont", "Foster City",
+    "San Carlos", "Belmont", "Saratoga", "Campbell", "Alameda", "Pleasanton",
+    "Walnut Creek", "San Rafael", "Sausalito", "Mill Valley", "Daly City",
 ]
 
 # Subindustries with fewer startups than this are grouped as "Other".
@@ -79,7 +83,7 @@ def load_raw(path=SNAPSHOT_PATH):
 
 
 # Some pitches were edited after launch to report an outcome, for example
-# "Acquired by Dropbox in 2014". That text gives the answer away, so we cut
+# "Acquired by Apple in 2013". That text gives the answer away, so we cut
 # the pitch at the first outcome phrase.
 OUTCOME_PHRASES = re.compile(
     r"[\s(\[\-;.,]*\b(acquired|acquisition by|exited|sold to|now part of|shut down|formerly)\b.*$",
@@ -114,7 +118,9 @@ def add_columns(raw):
     # location of the headquarters
     hq = df["all_locations"].apply(first_location)
     df["us_based"] = hq.str.endswith("USA").astype(int)
-    df["bay_area"] = hq.str.contains("|".join(BAY_AREA_CITIES)).astype(int)
+    # a Bay Area city in California (so "Brisbane, Australia" does not count)
+    in_california = hq.str.endswith("CA, USA")
+    df["bay_area"] = (in_california & hq.str.contains("|".join(BAY_AREA_CITIES))).astype(int)
 
     df["nonprofit"] = df["nonprofit"].astype(int)
 
@@ -147,15 +153,22 @@ def group_rare_subindustries(df, min_size=MIN_SUBINDUSTRY_SIZE):
     return df
 
 
-def drop_missing_location(df):
-    """Remove startups with no listed location.
+def location_unknown(all_locations):
+    """True where the headquarters is unknown: no location at all, or only
+    "Remote" with no city or country."""
+    hq = all_locations.apply(first_location)
+    return (hq == "") | (hq.str.lower() == "remote")
+
+
+def drop_unknown_location(df):
+    """Remove startups whose headquarters is unknown.
 
     A missing location is a sign of a stale profile: it is far more common
     among inactive companies, so coding it as "outside the US" would leak the
-    answer. These rows (under 2% of the sample) are left out instead.
+    answer. A location of only "Remote" names no country, so it cannot be
+    coded either. These rows (about 2% of the sample) are left out instead.
     """
-    has_location = df["all_locations"].fillna("").str.strip() != ""
-    return df[has_location].copy()
+    return df[~location_unknown(df["all_locations"])].copy()
 
 
 def build_model_table(raw=None):
@@ -163,7 +176,7 @@ def build_model_table(raw=None):
     if raw is None:
         raw = load_raw()
     df = filter_batches(add_columns(raw))
-    df = group_rare_subindustries(drop_missing_location(df))
+    df = group_rare_subindustries(drop_unknown_location(df))
     columns = (
         ["id", "name", "batch", "status"]
         + MODEL_FEATURES + PROFILE_FEATURES + [TARGET]

@@ -53,17 +53,17 @@ def load_model():
     except Exception:
         settings = json.loads((ROOT / "models" / "final_settings.json").read_text())
         df = F.build_model_table()
-        model, threshold = M.train_final_model(df, settings["model_name"],
-                                               settings["tuned_settings"])
+        model, cutoffs = M.train_final_model(df, settings["model_name"],
+                                             settings["tuned_settings"])
         return {
             "model": model,
             "model_name": settings["model_name"],
-            "threshold": threshold,
+            "cutoffs_by_year": cutoffs,
+            "year_rates": df.groupby("batch_year")[F.TARGET].mean().to_dict(),
             "base_rate": float(df[F.TARGET].mean()),
-            "test_precision_top_20": settings["test_precision_top_20"],
+            "n_train": len(M.split(df)[0]),
             "categories": {c: sorted(df[c].unique()) for c in F.CATEGORICAL_FEATURES},
-            "industry_to_subindustry":
-                df.groupby("industry")["subindustry"].unique().apply(sorted).to_dict(),
+            "industry_to_subindustry": M.subindustries_by_industry(df),
             "source": "refit from saved settings",
         }
 
@@ -97,19 +97,18 @@ def risk_by_industry(model, bundle, row):
             continue
         other = row.copy()
         if industry != row["industry"].iloc[0]:
-            # other industries use their general subindustry (e.g. "Fintech")
+            # other industries use their most common subindustry
             other["industry"] = industry
-            options = bundle["industry_to_subindustry"][industry]
-            other["subindustry"] = industry if industry in options else options[0]
+            other["subindustry"] = bundle["industry_to_subindustry"][industry][0]
         rows.append((industry, float(model.predict_proba(other)[0, 1])))
     return sorted(rows, key=lambda r: r[1], reverse=True)
 
 
 bundle = load_model()
 model = bundle["model"]
-threshold = bundle["threshold"]
 base_rate = bundle["base_rate"]
-industries = bundle["categories"]["industry"]
+# "Unspecified" is left out: in the data it holds only 17 nonprofits
+industries = [i for i in bundle["categories"]["industry"] if i != "Unspecified"]
 seasons = bundle["categories"]["season"]
 
 # ---------------------------------------------------------------- styling
@@ -129,12 +128,6 @@ st.markdown(
     .dot {position: absolute; top: -7px; width: 28px; height: 28px; border-radius: 50%;
           transform: translateX(-50%); background: #ffffff; border: 4px solid #111;
           box-shadow: 0 0 0 2px #ffffff;}
-    .dot-label {position: absolute; top: -30px; transform: translateX(-50%);
-                font-size: 0.8rem; font-weight: 700; white-space: nowrap;}
-    .chip {display: inline-block; padding: 0.2rem 0.65rem; margin: 0 0.35rem 0.4rem 0;
-           border-radius: 999px; font-size: 0.85rem; font-weight: 600;}
-    .chip-up {background: rgba(198, 40, 40, 0.18); color: #ef9a9a;}
-    .chip-down {background: rgba(46, 125, 50, 0.20); color: #a5d6a7;}
     .muted {color: #9aa0a6; font-size: 0.85rem;}
     </style>
     """,
@@ -166,6 +159,12 @@ def apply_example(name):
     })
 
 
+def clear_bay_area():
+    """A startup outside the US cannot be in the Bay Area."""
+    if st.session_state["location"] == "Outside the US":
+        st.session_state["bay"] = False
+
+
 if "year" not in st.session_state:
     apply_example("Fintech startup")
 
@@ -186,15 +185,14 @@ for col, name in zip(ex_cols[1:4], EXAMPLES):
 with st.sidebar:
     st.header("About")
     st.write(
-        "Trained on **3,002 YC startups** from the 2010-2021 batches, using YC's "
-        "public directory (snapshot of Dec 13, 2026)."
+        f"Trained on **{bundle['n_train']:,} YC startups** (the 80% training split) from "
+        "the 2010-2021 batches, using YC's public directory (snapshot of Dec 13, 2026)."
     )
-    st.metric("Average shut-down rate", f"{base_rate:.1%}")
+    st.metric("Average shut-down rate, 2010-2021", f"{base_rate:.1%}")
     st.write(
-        "The model averages logistic regression, a random forest and XGBoost, using "
-        "only facts fixed at launch: batch, industry and location. It ranks startups "
-        "about **1.35-1.65x better than chance**, but it cannot say which single "
-        "company will fail."
+        f"The model ({bundle['model_name']}) uses only facts fixed at launch: batch, "
+        "industry and location. Within a batch year, its riskiest 20% shut down at about "
+        "**1.4-1.5 times the average rate**. It cannot say which single company will fail."
     )
     st.caption(f"Model: {bundle['model_name']} ({bundle['source']})")
 
@@ -213,12 +211,15 @@ with left:
                                    format_func=lambda s: s.split("-> ")[-1])
 
         c3, c4 = st.columns(2)
-        batch_year = c3.slider("YC batch year", 2010, 2021, key="year")
+        batch_year = c3.slider("YC batch year", 2010, 2021, key="year",
+                               help="For a batch after 2021, choose 2021 and use the "
+                                    "ranking, not the exact risk: newer batches have not "
+                                    "had time to fail yet.")
         season = c4.radio("Season", seasons, key="season", horizontal=True)
 
         c5, c6 = st.columns(2)
         location = c5.radio("Headquarters", ["United States", "Outside the US"],
-                            key="location")
+                            key="location", on_change=clear_bay_area)
         us_based = location == "United States"
         bay_area = c6.checkbox("San Francisco Bay Area", key="bay", disabled=not us_based)
         nonprofit = c6.checkbox("Nonprofit", key="nonprofit")
@@ -234,16 +235,25 @@ with left:
 row = make_row(batch_year, season, industry, subindustry, us_based, bay_area, nonprofit)
 risk = float(model.predict_proba(row)[0, 1])
 
+# Each batch year has its own riskiest-20% cut-off and average, because older
+# batches have had more time to fail. Keys may be strings after JSON.
+cutoffs = {int(k): v for k, v in bundle["cutoffs_by_year"].items()}
+year_rates = {int(k): v for k, v in bundle["year_rates"].items()}
+threshold = cutoffs[batch_year]
+year_rate = year_rates[batch_year]
+
 if risk >= threshold:
-    color, badge = "#ef5350", "In the riskiest 20%"
-    verdict = ("This profile is in the riskiest 20% of YC startups. In testing, "
-               f"{bundle['test_precision_top_20']:.0%} of startups flagged this way shut down.")
-elif risk > base_rate:
-    color, badge = "#ffb300", "Above average"
-    verdict = "Riskier than the average YC startup, but below the riskiest-20% cut-off."
+    color, badge = "#ef5350", f"In the riskiest 20% of {batch_year}"
+    verdict = (f"This profile is in the riskiest 20% of the {batch_year} startups. In testing, "
+               "startups flagged this way shut down at about 1.4-1.5 times the average "
+               "rate.")
+elif risk > year_rate:
+    color, badge = "#ffb300", f"Above the {batch_year} average"
+    verdict = (f"Riskier than the average {batch_year} startup, but below that year's "
+               "riskiest-20% cut-off.")
 else:
-    color, badge = "#66bb6a", "Below average"
-    verdict = "Safer than the average YC startup in this data."
+    color, badge = "#66bb6a", f"Below the {batch_year} average"
+    verdict = f"Safer than the average {batch_year} startup in this data."
 
 
 def position(p):
@@ -264,8 +274,8 @@ with right:
         st.markdown(
             f"""
             <div class="scale">
-              <div class="marker" style="left:{position(base_rate)}%"></div>
-              <div class="marker-label" style="left:{position(base_rate)}%">average {base_rate:.0%}</div>
+              <div class="marker" style="left:{position(year_rate)}%"></div>
+              <div class="marker-label" style="left:{position(year_rate)}%">{batch_year} average {year_rate:.0%}</div>
               <div class="marker" style="left:{position(threshold)}%"></div>
               <div class="marker-label" style="left:{position(threshold)}%; top:44px">riskiest 20% from {threshold:.0%}</div>
               <div class="dot" style="left:{position(risk)}%"></div>
@@ -284,13 +294,13 @@ with right:
                 f'<div style="width:9.5rem; font-size:0.85rem">{name}</div>'
                 f'<div style="flex:1; background:#2a2e37; border-radius:4px; height:10px">'
                 f'<div style="width:{min(p / 0.8, 1) * 100:.0f}%; height:10px; border-radius:4px; '
-                f'background:{"#ef5350" if p >= threshold else "#ffb300" if p > base_rate else "#66bb6a"}"></div></div>'
+                f'background:{"#ef5350" if p >= threshold else "#ffb300" if p > year_rate else "#66bb6a"}"></div></div>'
                 f'<div style="width:3rem; text-align:right; font-size:0.85rem">{p:.0%}</div></div>'
             )
         st.markdown(bars, unsafe_allow_html=True)
         st.markdown('<p class="muted">Same batch, season and location. Your industry keeps its '
-                    "subindustry; the others use their general one. Industry is the input "
-                    "the model relies on most.</p>",
+                    "subindustry; the others use their most common one. Industry is the "
+                    "input the model relies on most.</p>",
                     unsafe_allow_html=True)
 
     with st.expander("How this works"):
@@ -301,6 +311,11 @@ with right:
             "answer away. Batch years are limited to 2010-2021, the years the model was "
             "trained on; newer batches look safer partly because they have had less time "
             "to fail."
+        )
+        st.write(
+            "Each batch year has its own riskiest-20% cut-off and average, because older "
+            "batches have had more time to fail. Location is the headquarters listed "
+            "today, so it may have changed for some companies."
         )
         st.write(
             "This is a screening tool for deciding where to look first, not a verdict. "

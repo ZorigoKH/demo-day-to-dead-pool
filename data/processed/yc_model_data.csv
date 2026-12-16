@@ -10,7 +10,7 @@ id,name,batch,status,season,industry,subindustry,batch_year,us_based,bay_area,no
 13,MyVR,Winter 2012,Acquired,Winter,Real Estate and Construction,Real Estate and Construction -> Housing and Real Estate,2012,1,1,0,0,1,0,0,0,0,0,2,51,The open platform for the vacation rental industry.,0
 14,HireArt,Winter 2012,Active,Winter,B2B,B2B -> Recruiting and Talent,2012,1,0,0,1,1,0,0,0,0,0,3,67,Gives businesses everything needed to hire & manage W2 contractors.,0
 15,Amiato,Winter 2012,Acquired,Winter,B2B,B2B -> Infrastructure,2012,1,1,0,0,0,0,0,0,0,0,2,69,The BI bridge for unstructured data. We automatically bridge the gap…,0
-16,Medigram,Winter 2012,Active,Winter,Healthcare,Healthcare -> Healthcare IT,2012,1,0,0,0,0,0,0,0,0,1,2,60,"We are making a HIPAA-compliant, Groupme app for doctors to…",0
+16,Medigram,Winter 2012,Active,Winter,Healthcare,Healthcare -> Healthcare IT,2012,1,1,0,0,0,0,0,0,0,1,2,60,"We are making a HIPAA-compliant, Groupme app for doctors to…",0
 17,Couple,Winter 2012,Inactive,Winter,Consumer,Consumer -> Social,2012,1,1,0,0,0,0,0,0,0,0,3,70,"App that connects two phones and creates a private
 timeline to share…",1
 18,HackPad,Winter 2012,Acquired,Winter,B2B,B2B -> Productivity,2012,1,1,0,0,0,0,0,0,0,0,2,40,A realtime wiki for getting things done.,0
@@ -52,7 +52,7 @@ timeline to share…",1
 59,Priceonomics,Winter 2012,Acquired,Winter,B2B,B2B -> Marketing,2012,1,1,0,0,0,0,0,0,0,0,0,53,We help companies turn their data into great stories.,0
 60,Sendwave,Winter 2012,Acquired,Winter,Fintech,Fintech -> Payments,2012,1,0,0,0,0,1,0,0,0,0,2,42,"Instant, no fee international remittances.",0
 61,Glider,Winter 2012,Inactive,Winter,B2B,B2B -> Productivity,2012,1,0,0,0,0,0,0,0,0,0,2,50,We filter distracting emails away from your inbox.,1
-62,Medmonk,Winter 2012,Active,Winter,Healthcare,Healthcare -> Healthcare Services,2012,1,0,0,0,0,0,0,0,0,1,1,70,A tool for pharmacists to find funding for patients who are unable to…,0
+62,Medmonk,Winter 2012,Active,Winter,Healthcare,Healthcare -> Healthcare Services,2012,1,1,0,0,0,0,0,0,0,1,1,70,A tool for pharmacists to find funding for patients who are unable to…,0
 63,Carsabi,Winter 2012,Inactive,Winter,Consumer,Consumer -> Transportation Services,2012,1,1,0,0,0,0,0,0,0,0,1,42,Carsabi is the search engine for used cars,1
 65,Socialcam,Winter 2012,Acquired,Winter,Consumer,Consumer -> Content,2012,1,1,0,0,0,0,0,0,0,0,2,56,The easiest way to share videos with friends and family.,0
 66,GiveSpark,Winter 2012,Inactive,Winter,B2B,B2B -> Marketing,2012,1,1,0,0,0,0,0,0,0,0,2,54,Givespark was a celebrity charity fundraising platform,1
@@ -136,7 +136,6 @@ Rentobo is a tool that makes it…",1
 144,Sendoid,Winter 2011,Acquired,Winter,B2B,B2B -> Productivity,2011,1,1,0,0,0,0,0,0,0,0,0,64,High speed peer to peer data transport technology for consumers…,0
 145,HelloSign,Winter 2011,Acquired,Winter,B2B,B2B -> Productivity,2011,1,1,0,0,1,0,0,0,0,0,2,56,eSignature software for small and mid-market businesses.,0
 146,Instapainting,Winter 2011,Active,Winter,Consumer,Consumer -> Home and Personal,2011,0,0,0,0,0,0,0,0,0,0,0,56,Custom-made artwork from artists e-commerce marketplace.,0
-147,You Got Listings,Winter 2011,Active,Winter,Real Estate and Construction,Real Estate and Construction -> Housing and Real Estate,2011,0,0,0,0,1,0,0,0,0,0,2,69,All-in-one apartment Marketing Platform for brokerages and landlords.,0
 148,Hotspots,Winter 2011,Acquired,Winter,B2B,B2B -> Marketing,2011,1,1,0,0,0,0,0,0,0,0,1,39,"Real-time analytics (acq by TWTR, 2012)",0
 149,Tremendous,Winter 2011,Active,Winter,Fintech,Fintech -> Payments,2011,1,0,0,0,0,1,0,0,0,0,2,65,"How businesses send money to people at scale. Fast, free, global.",0
 150,Custora,Winter 2011,Acquired,Winter,B2B,B2B -> Analytics,2011,1,0,0,0,0,0,0,0,0,0,3,68,Custora is a predictive analytics platform for e-commerce marketing…,0
@@ -149,7 +148,6 @@ Rentobo is a tool that makes it…",1
 157,Flotype,Winter 2011,Inactive,Winter,B2B,B2B -> Retail,2011,1,1,0,0,1,0,0,0,0,0,2,29,Third generation of web apps.,1
 158,Fivestars,Winter 2011,Acquired,Winter,B2B,B2B -> Retail,2011,1,1,0,0,0,1,1,0,0,0,2,60,Customer loyalty and payments platform for small businesses.,0
 159,Apportable,Winter 2011,Acquired,Winter,B2B,B2B -> Infrastructure,2011,1,1,0,0,0,0,0,0,0,0,0,11,iOS porting,0
-160,Close,Winter 2011,Active,Winter,B2B,B2B -> Sales,2011,0,0,0,1,1,0,0,0,0,0,5,30,CRM and sales automation suite,0
 161,Balanced,Winter 2011,Inactive,Winter,Fintech,Fintech -> Consumer Finance,2011,1,1,0,0,0,0,1,0,0,0,2,25,Payments for Marketplaces,1
 162,Mailgun,Winter 2011,Acquired,Winter,B2B,"B2B -> Engineering, Product and Design",2011,1,1,0,0,0,0,0,0,0,0,2,18,Email API service.,0
 163,Tutorspree,Winter 2011,Inactive,Winter,Education,Education,2011,1,0,0,0,0,0,1,0,0,0,2,28,Online tutoring marketplace.,1
@@ -427,7 +425,6 @@ Threadable makes group email less noisy and more…",1
 599,Kuna Systems,Winter 2014,Acquired,Winter,Consumer,Consumer -> Consumer Electronics,2014,1,1,0,0,0,0,0,0,0,0,3,68,"We're making a smart, front door camera with intercom that lets you…",0
 600,DevCycle,Winter 2014,Acquired,Winter,B2B,"B2B -> Engineering, Product and Design",2014,0,0,0,1,1,0,0,0,0,0,2,44,Feature Flag Management Built for Developers,0
 601,MadeSolid,Winter 2014,Inactive,Winter,Industrials,Industrials -> Manufacturing and Robotics,2014,1,1,0,0,0,0,0,0,0,0,2,33,Functional 3D printing materials.,1
-602,Emailio,Winter 2014,Active,Winter,B2B,B2B -> Productivity,2014,0,0,0,0,0,0,0,0,0,0,2,24,Email built for wellness,0
 603,MBX,Winter 2014,Active,Winter,Consumer,Consumer -> Apparel and Cosmetics,2014,1,1,0,0,0,0,0,0,0,0,1,54,A global multi-brand beauty and personal care startup.,0
 604,Motionlead,Winter 2014,Acquired,Winter,B2B,B2B -> Marketing,2014,1,1,0,0,0,0,0,0,0,0,1,20,Animated mobile ads.,0
 605,Move Loot,Winter 2014,Inactive,Winter,Consumer,Consumer -> Home and Personal,2014,1,1,0,0,0,0,1,0,0,0,2,68,Move Loot is the most convenient and economical way to buy and sell…,1
@@ -815,7 +812,6 @@ Threadable makes group email less noisy and more…",1
 1031,Castle,Winter 2016,Inactive,Winter,Real Estate and Construction,Real Estate and Construction -> Housing and Real Estate,2016,1,0,0,0,0,0,0,0,0,0,1,65,Castle manages rental homes using automation and on-demand labor.,1
 1032,Castle,Winter 2016,Active,Winter,B2B,B2B -> Security,2016,1,1,0,0,1,0,0,0,0,0,4,25,Block bots & bad behavior,0
 1033,Netomi,Winter 2016,Active,Winter,B2B,B2B -> Marketing,2016,1,1,0,0,0,0,0,0,0,0,3,26,Self-Driving Customer Care,0
-1034,Superside,Winter 2016,Active,Winter,B2B,B2B -> Productivity,2016,0,0,0,0,1,0,0,0,0,0,4,25,AI-native creative agency,0
 1035,ConstructVR,Winter 2016,Inactive,Winter,Consumer,Other,2016,1,1,0,0,0,0,0,0,0,0,1,65,"The simplest way to test, manage, and deploy VR/AR apps at scale.",1
 1037,Function of Beauty,Winter 2016,Active,Winter,Consumer,Consumer -> Apparel and Cosmetics,2016,1,0,0,0,0,0,0,0,0,0,3,59,"Customizable beauty for hair, skin, and body care products.",0
 1038,Luciq (formerly Instabug),Winter 2016,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2016,0,0,0,1,1,0,0,0,0,0,3,41,Agentic Observability Platform for Mobile,0
@@ -1172,7 +1168,7 @@ Threadable makes group email less noisy and more…",1
 1661,And Comfort,Summer 2017,Inactive,Summer,Consumer,Consumer -> Apparel and Cosmetics,2017,1,1,0,0,0,0,0,0,0,0,1,50,And Comfort is a direct to consumer fashion brand.,1
 1662,Skyscrape,Summer 2017,Active,Summer,Industrials,Industrials -> Manufacturing and Robotics,2017,1,0,0,0,0,0,0,0,0,0,2,49,Skyscrape makes temperature-responsive insulation,0
 1663,D-ID,Summer 2017,Active,Summer,B2B,B2B -> Security,2017,0,0,0,0,0,0,0,0,0,0,4,64,Enable creators and developers to generate realistic AI personas,0
-1664,Tesseract,Summer 2017,Active,Summer,Industrials,Industrials -> Aviation and Space,2017,1,0,0,0,0,0,0,0,0,0,3,55,Tesseract builds better thrusters for modern satellites,0
+1664,Tesseract,Summer 2017,Active,Summer,Industrials,Industrials -> Aviation and Space,2017,1,1,0,0,0,0,0,0,0,0,3,55,Tesseract builds better thrusters for modern satellites,0
 1665,Oncobox,Summer 2017,Active,Summer,Healthcare,Healthcare -> Diagnostics,2017,1,0,0,0,0,0,0,0,0,0,2,47,Finding the right cancer drug for each patient.,0
 1666,Percept.AI,Summer 2017,Acquired,Summer,B2B,B2B -> Operations,2017,1,1,0,0,1,0,0,0,0,0,3,54,AI support agent for your business that actually works,0
 1667,WATERFX,Summer 2017,Inactive,Summer,Industrials,Industrials -> Climate,2017,1,0,0,0,0,0,0,0,0,0,2,67,The world's first 100% sustainable water provider (aka alternative…,1
@@ -1272,7 +1268,6 @@ Threadable makes group email less noisy and more…",1
 1779,Dear Brightly,Winter 2018,Acquired,Winter,Healthcare,Healthcare -> Consumer Health and Wellness,2018,1,1,0,0,0,0,0,0,0,0,1,65,"Dear Brightly makes personalized prescription skincare products,…",0
 1780,Squad,Winter 2018,Acquired,Winter,Consumer,Consumer -> Social,2018,1,1,0,0,0,0,0,0,0,0,1,64,Squad is an app for live communities to have shared experiences…,0
 1781,Vanta,Winter 2018,Active,Winter,B2B,B2B -> Security,2018,1,1,0,1,0,0,0,0,0,0,3,65,Vanta—the proven leader in automated compliance helping startups…,0
-1782,NewCraft,Winter 2018,Acquired,Winter,B2B,"B2B -> Engineering, Product and Design",2018,0,0,0,1,0,0,0,0,0,0,2,30,Universal API for HR & Payroll,0
 1783,LUS Brands,Winter 2018,Active,Winter,Consumer,Consumer -> Apparel and Cosmetics,2018,0,0,0,0,0,0,0,0,0,0,1,34,Hair care products for curly hair.,0
 1784,Draftbit,Winter 2018,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2018,1,0,0,0,0,0,0,0,0,0,3,63,"Build mobile apps, web apps, and games with AI. Start for free.",0
 1785,Meitre,Winter 2018,Active,Winter,B2B,B2B -> Retail,2018,1,1,0,1,1,0,0,0,0,0,2,59,The AI reservation platform for the world's top restaurants,0
@@ -1410,7 +1405,7 @@ Threadable makes group email less noisy and more…",1
 1934,Paladin,Summer 2018,Active,Summer,Industrials,Other,2018,1,0,0,0,1,0,0,0,0,0,4,67,We deploy autonomous drones to 911 calls. Our software gives first…,0
 1935,Meru Health,Summer 2018,Active,Summer,Healthcare,Healthcare -> Consumer Health and Wellness,2018,1,1,0,0,0,0,0,0,0,1,3,44,An online provider for greater mental health,0
 1936,Vimcal,Summer 2018,Active,Summer,B2B,B2B -> Productivity,2018,1,0,0,0,1,0,0,0,0,0,4,68,"The world's fastest calendar, beautifully designed for remote teams.",0
-1937,Grabb-It,Summer 2018,Inactive,Summer,B2B,B2B -> Marketing,2018,1,0,0,0,0,0,0,0,0,0,2,63,Grabb-It is a location based Dynamic Digital - OOH advertising…,1
+1937,Grabb-It,Summer 2018,Inactive,Summer,B2B,B2B -> Marketing,2018,1,1,0,0,0,0,0,0,0,0,2,63,Grabb-It is a location based Dynamic Digital - OOH advertising…,1
 1938,Embeddables,Summer 2018,Active,Summer,B2B,B2B -> Productivity,2018,1,1,0,1,1,0,0,0,0,0,2,54,The funnel builder built for health & wellness brands.,0
 1939,64x Bio,Summer 2018,Active,Summer,Healthcare,Healthcare -> Industrial Bio,2018,1,1,0,0,0,0,0,0,0,0,2,65,Enabling next generation medicines. A comprehensive platform and…,0
 1940,Anima App,Summer 2018,Active,Summer,B2B,"B2B -> Engineering, Product and Design",2018,0,0,0,1,1,0,0,0,0,0,5,70,Anima - Design Agent | AgentGrid.io - Shared drive for humans & agents,0
@@ -1510,7 +1505,6 @@ Threadable makes group email less noisy and more…",1
 11934,Positive,Winter 2019,Active,Winter,Consumer,Consumer -> Food and Beverage,2019,1,0,0,0,0,0,0,0,1,0,5,27,Healthy packaged fresh food,0
 11935,AllSome Fulfillment,Winter 2019,Active,Winter,B2B,B2B -> Supply Chain and Logistics,2019,0,0,0,1,0,0,0,0,0,0,3,66,Fulfillment platform to build Southeast Asia e-commerce operations,0
 11936,Pachama,Winter 2019,Acquired,Winter,Industrials,Industrials -> Climate,2019,1,1,0,0,0,0,0,0,0,0,3,41,Restoring nature to solve climate change.,0
-11937,Insight,Winter 2019,Acquired,Winter,Consumer,Consumer,2019,0,0,0,0,0,0,0,0,0,0,0,36,The first extensible browser for iOS,0
 11938,InterPrime,Winter 2019,Acquired,Winter,B2B,B2B -> Finance and Accounting,2019,1,1,0,0,0,1,0,0,0,0,2,44,Safe & Secure Cash Management for Businesses,0
 11939,Vectordash,Winter 2019,Inactive,Winter,Consumer,Consumer -> Gaming,2019,1,1,0,0,0,0,0,0,0,0,1,56,Play high-end PC games on your laptop by streaming them.,1
 11940,Keeper,Winter 2019,Active,Winter,Fintech,Fintech -> Consumer Finance,2019,1,1,0,0,0,1,0,0,1,0,2,33,AI tax filing for complex returns,0
@@ -1535,7 +1529,6 @@ Threadable makes group email less noisy and more…",1
 11966,Windsor,Winter 2019,Acquired,Winter,B2B,B2B,2019,1,1,0,1,1,0,0,0,0,0,3,30,AI Powered Personalized Videos,0
 11967,Ascen,Winter 2019,Acquired,Winter,B2B,B2B -> Recruiting and Talent,2019,1,0,0,1,0,0,0,0,0,0,4,29,EOR for the staffing industry,0
 11968,Nebullam (DBA Clayton Farms),Winter 2019,Active,Winter,Consumer,Consumer -> Food and Beverage,2019,1,1,0,0,0,0,0,0,1,0,3,69,"We put farms inside restaurants, so customers get healthier food and…",0
-11969,Postscript,Winter 2019,Active,Winter,B2B,B2B -> Marketing,2019,0,0,0,0,1,0,0,0,0,0,2,48,The AI Retention Platform for Brands & Retailers,0
 11971,Portal Entryways,Winter 2019,Inactive,Winter,B2B,B2B -> Office Management,2019,1,0,0,0,0,0,0,1,0,0,2,67,Portal Entryways upgrades disabled-accessible doors so they can be…,1
 11972,Convex,Winter 2019,Acquired,Winter,B2B,B2B -> Sales,2019,1,1,0,0,1,0,0,0,0,0,3,46,Software for the commercial services industry.,0
 11974,FLOWER CO.,Winter 2019,Active,Winter,Consumer,Consumer -> Home and Personal,2019,1,0,0,0,0,0,0,0,0,0,2,38,FLOWER CO. sells weed on the internet.,0
@@ -1564,7 +1557,6 @@ Threadable makes group email less noisy and more…",1
 12005,Demodesk,Winter 2019,Active,Winter,B2B,B2B -> Sales,2019,0,0,0,1,1,0,0,0,0,0,5,25,AI-powered sales coaching,0
 12006,AI Insurance,Winter 2019,Active,Winter,Fintech,Fintech -> Insurance,2019,1,0,0,0,0,0,0,0,0,0,2,58,AI Insurance is the platform that runs insurance companies,0
 12008,Swadesh,Summer 2019,Active,Summer,Fintech,Fintech -> Consumer Finance,2019,1,0,0,0,0,1,0,0,0,0,3,66,"We setup Immigrants with a free US Bank Account, Credit Card, SIM…",0
-12009,Visly,Winter 2019,Acquired,Winter,B2B,B2B -> Infrastructure,2019,0,0,0,0,0,0,0,0,0,0,2,31,Build React components visually,0
 12010,Switchboard,Winter 2019,Active,Winter,B2B,B2B -> Supply Chain and Logistics,2019,0,0,0,1,1,0,0,0,0,0,4,23,Technology for Trucking,0
 12011,ResistanceBio,Winter 2019,Inactive,Winter,Healthcare,Healthcare -> Therapeutics,2019,1,1,0,0,0,0,0,0,0,0,1,35,We solve drug resistance for cancer,1
 12012,Atomic Alchemy,Winter 2019,Acquired,Winter,Industrials,Industrials -> Manufacturing and Robotics,2019,1,0,0,0,0,0,0,0,0,0,3,60,We produce cancer-curing materials used in nuclear medicine.,0
@@ -1788,7 +1780,6 @@ Threadable makes group email less noisy and more…",1
 12662,DirectShifts,Summer 2019,Active,Summer,Healthcare,Healthcare -> Healthcare Services,2019,1,0,0,0,0,0,0,0,0,1,2,70,"Workforce platform to recruit, license, credential & manage clinicians",0
 12663,Arpeggio Bio,Summer 2019,Active,Summer,Healthcare,Healthcare -> Drug Discovery and Delivery,2019,1,0,0,0,0,0,0,0,0,0,3,69,Arpeggio Bio develops drugs targeting transcription factors using AI…,0
 12664,Kern Systems,Summer 2019,Active,Summer,Healthcare,Healthcare -> Industrial Bio,2019,1,0,0,0,0,0,0,0,0,0,2,24,Using DNA to store data.,0
-12665,PlayAbly,Summer 2019,Inactive,Summer,B2B,B2B,2019,0,0,0,1,0,0,0,0,0,0,5,67,"We build games to help brands engage, convert, and retain customers",1
 12666,spotLESS Materials,Summer 2019,Active,Summer,Industrials,Other,2019,1,0,0,0,0,0,0,0,0,0,3,31,Repellent coatings without PFAS,0
 12669,Data Mechanics,Summer 2019,Acquired,Summer,B2B,B2B -> Infrastructure,2019,0,0,0,1,1,0,0,0,0,0,4,45,Spark-on-Kubernetes Data Engineering Platform,0
 12674,Microverse,Summer 2019,Active,Summer,Education,Education,2019,0,0,0,0,0,0,0,0,0,0,2,65,Training and connecting untapped talent with global opportunities,0
@@ -1806,7 +1797,7 @@ Threadable makes group email less noisy and more…",1
 12726,HelpNow,Winter 2020,Inactive,Winter,Healthcare,Healthcare -> Healthcare Services,2020,0,0,0,0,0,0,0,0,0,0,1,62,India's most reliable Ambulance service. (uber for ambulances),1
 12727,Proof Trading,Summer 2019,Active,Summer,Fintech,Fintech -> Banking and Exchange,2019,1,0,0,0,0,0,0,0,0,0,1,36,Institutional equities broker-dealer,0
 12728,MyPetrolPump,Summer 2019,Acquired,Summer,B2B,B2B -> Supply Chain and Logistics,2019,0,0,0,0,0,0,0,0,0,0,2,40,On demand fuel delivery service in India,0
-12736,Boost Biomes,Summer 2019,Inactive,Summer,Industrials,Industrials -> Agriculture,2019,1,0,0,0,0,0,0,0,0,0,0,0,,1
+12736,Boost Biomes,Summer 2019,Inactive,Summer,Industrials,Industrials -> Agriculture,2019,1,1,0,0,0,0,0,0,0,0,0,0,,1
 12737,Tensil,Summer 2019,Inactive,Summer,Industrials,Industrials -> Manufacturing and Robotics,2019,1,1,0,0,0,0,0,1,0,0,4,53,We turn machine learning models into custom hardware.,1
 12738,Vahan,Summer 2019,Active,Summer,B2B,B2B -> Recruiting and Talent,2019,0,0,0,0,0,0,0,0,0,0,1,54,AI recruiter for India's massive blue-collar workforce,0
 12739,Digi-Prex,Summer 2019,Active,Summer,Healthcare,Healthcare -> Consumer Health and Wellness,2019,0,0,0,0,0,0,0,0,0,0,0,56,Subscription pharmacy for patients with chronic diseases,0
@@ -2288,7 +2279,6 @@ Threadable makes group email less noisy and more…",1
 22323,CapWay,Summer 2020,Inactive,Summer,Fintech,Fintech -> Consumer Finance,2020,1,0,0,0,1,1,0,0,1,0,5,48,Inclusive financial technology service provider.,1
 22327,Matter,Summer 2020,Active,Summer,Consumer,Consumer -> Content,2020,1,1,0,0,0,0,0,0,0,0,0,30,Building the future of reading,0
 22334,Gilgamesh Pharmaceuticals,Summer 2020,Active,Summer,Healthcare,Healthcare -> Drug Discovery and Delivery,2020,1,0,0,0,0,0,0,0,0,0,3,66,"Gilgamesh Pharmaceuticals, a Clinical stage biotechnology company…",0
-22353,Brevy,Summer 2020,Acquired,Summer,B2B,B2B -> Marketing,2020,0,0,0,1,1,0,0,0,0,0,2,59,Empower your customer service team through AI & automation.,0
 22470,Degrees of Freedom,Winter 2021,Inactive,Winter,Education,Education,2021,1,0,1,0,0,0,0,0,0,0,5,69,"DoF provides a high quality, affordable higher education alternative.",1
 22533,Webiny,Winter 2021,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2021,0,0,0,1,0,0,0,0,0,0,3,58,Open-source framework for building serverless applications,0
 22565,Gonddo,Winter 2021,Inactive,Winter,B2B,B2B -> Retail,2021,0,0,0,0,0,0,1,0,0,0,1,70,Wholesale marketplace for independent retailers buy & manage inventory,1
@@ -2336,20 +2326,17 @@ Threadable makes group email less noisy and more…",1
 22694,Vogent,Summer 2021,Acquired,Summer,B2B,B2B,2021,1,1,0,1,1,0,0,0,0,0,5,21,Build Voice AI Agents,0
 22695,Furmacy,Winter 2021,Acquired,Winter,Healthcare,Healthcare -> Healthcare IT,2021,1,1,0,0,0,0,0,0,0,0,0,49,Digital e-prescribing software for veterinarians.,0
 22696,SlashAuth,Winter 2021,Inactive,Winter,B2B,B2B -> Infrastructure,2021,1,1,0,1,0,0,0,0,0,0,3,52,The solution for fine-grained access control in web3,1
-22698,Observa,Winter 2021,Inactive,Winter,B2B,B2B -> Security,2021,0,0,0,0,0,0,0,0,0,0,1,55,Catch accidental database exposures before the bad guys,1
 22699,Nourish,Winter 2021,Active,Winter,Healthcare,Healthcare,2021,1,0,0,0,0,0,0,0,0,1,2,35,Virtual lifestyle medicine practice,0
 22700,Moichor,Winter 2021,Active,Winter,Healthcare,Healthcare -> Diagnostics,2021,1,1,0,0,0,0,0,0,0,0,1,29,AI Powered Animal Diagnostics,0
 22701,Queenly,Winter 2021,Inactive,Winter,Consumer,Consumer -> Apparel and Cosmetics,2021,1,1,0,0,0,0,1,0,0,0,3,34,Leading marketplace for formalwear,1
 22702,"Gerald Technologies, Inc",Winter 2021,Active,Winter,Fintech,Fintech,2021,1,0,0,0,0,1,0,0,1,0,3,57,Buy Now Pay Later + Cash Advance for Household Essentials,0
 22703,Bluelight,Winter 2021,Active,Winter,B2B,B2B -> Analytics,2021,1,1,0,1,1,0,0,0,0,0,3,32,"Analytics, built for the trades.",0
-22704,Triplit,Winter 2021,Inactive,Winter,B2B,"B2B -> Engineering, Product and Design",2021,0,0,0,0,1,0,0,0,0,0,5,36,The best database for app developers,1
 22705,JoinSub,Winter 2021,Inactive,Winter,Fintech,Fintech -> Payments,2021,0,0,0,1,0,1,0,0,0,0,3,69,India's first aggregator and provider of local business subscriptions,1
 22706,Curvenote,Winter 2021,Active,Winter,Healthcare,Healthcare -> Healthcare IT,2021,0,0,0,1,1,0,0,0,0,0,5,54,The scientific content management system for R&D teams,0
 22707,Wyndly,Winter 2021,Acquired,Winter,Healthcare,Healthcare -> Consumer Health and Wellness,2021,1,0,0,0,0,0,0,0,1,1,4,31,Life's better without allergies,0
 22708,Flux Auto,Winter 2021,Active,Winter,Industrials,Industrials -> Manufacturing and Robotics,2021,0,0,0,0,0,0,0,0,0,0,4,40,Physical AI for Warehouses and Factories,0
 22709,Krab,Winter 2021,Inactive,Winter,Fintech,Fintech -> Credit and Lending,2021,0,0,0,0,1,1,0,0,0,0,2,45,Instant loans for trucking companies in India,1
 22710,CoVerified,Winter 2021,Inactive,Winter,Healthcare,Healthcare -> Healthcare IT,2021,1,0,0,0,0,0,0,0,0,0,0,47,Using infection data to keep organizations safe,1
-22711,Clay,Winter 2021,Inactive,Winter,B2B,"B2B -> Engineering, Product and Design",2021,0,0,0,0,1,0,0,0,0,0,4,19,Figma for 3D design,1
 22712,GoBuild (fka Brick),Winter 2021,Inactive,Winter,Fintech,Fintech -> Credit and Lending,2021,1,1,0,0,0,1,0,0,0,0,3,51,The payments solution for small scale construction.,1
 22713,SpruceID,Winter 2021,Active,Winter,Government,Government,2021,1,0,0,0,0,0,0,0,0,0,5,54,SpruceID lets users control their data across the web.,0
 22714,Fountain9,Winter 2021,Acquired,Winter,B2B,B2B -> Retail,2021,1,1,0,0,0,0,0,0,0,0,5,53,Helping food brands and retailers reduce food wastage,0
@@ -2410,7 +2397,6 @@ Threadable makes group email less noisy and more…",1
 22835,Vapi,Winter 2021,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2021,1,1,0,0,0,0,0,0,0,0,1,13,Agents for CX,0
 22836,Fintoc,Winter 2021,Active,Winter,Fintech,Fintech -> Payments,2021,0,0,0,0,1,1,0,0,0,0,4,48,Account-to-Account payments in Mexico and Chile.,0
 22840,Nirva,Winter 2021,Active,Winter,Healthcare,Healthcare -> Healthcare Services,2021,1,1,0,0,0,0,0,0,0,1,3,44,The lifestyle medicine layer for clinicians.,0
-22841,ControlHub,Winter 2021,Inactive,Winter,B2B,B2B -> Finance and Accounting,2021,0,0,0,1,1,1,0,0,0,0,3,41,Purchasing Software | Procure-to-Pay SaaS,1
 22842,Dashlabs.ai,Winter 2021,Active,Winter,Healthcare,Healthcare -> Healthcare IT,2021,0,0,0,1,0,0,0,0,0,0,4,45,Software for medical laboratories and clinics,0
 22843,Orbillion Bio,Winter 2021,Acquired,Winter,Industrials,Industrials -> Climate,2021,1,1,0,0,0,0,0,0,0,0,3,50,Tasty and scalable cultivated meat at price parity,0
 22844,Kodo,Winter 2021,Active,Winter,Fintech,Fintech -> Payments,2021,0,0,0,0,0,1,0,0,0,0,1,62,Corporate card & spend management platform for Indian startups,0
@@ -2537,7 +2523,6 @@ Threadable makes group email less noisy and more…",1
 23277,Pagaloop,Winter 2021,Active,Winter,Fintech,Fintech -> Payments,2021,0,0,0,0,0,1,0,0,0,0,2,61,"Pay, Get Paid and Extend Cash Flow using your Credit Card as…",0
 23278,Prendea,Winter 2021,Inactive,Winter,Education,Education,2021,0,0,0,0,0,0,0,0,0,0,3,64,Live afterschool classes for Spanish-speaking kids ages 4 to 15.,1
 23279,Chatwoot,Winter 2021,Active,Winter,B2B,B2B -> Operations,2021,1,1,0,1,0,0,0,0,0,0,5,65,"The modern, open source, self-hosted AI customer support platform",0
-23280,Infracost,Winter 2021,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2021,0,0,0,1,0,0,0,0,0,0,5,59,Shift FinOps Left: Proactively Find & Fix Cloud Cost Issues,0
 23290,Kitemaker,Winter 2021,Acquired,Winter,B2B,"B2B -> Engineering, Product and Design",2021,0,0,0,0,0,0,0,0,0,0,4,68,A faster and more collaborative alternative to Jira for remote teams,0
 23292,AgendaPro,Winter 2021,Active,Winter,B2B,B2B -> Marketing,2021,0,0,0,0,1,0,0,0,0,0,2,51,Shopify for Beauty and Wellness businesses in Latam,0
 23301,FlutterFlow,Winter 2021,Active,Winter,B2B,"B2B -> Engineering, Product and Design",2021,1,1,0,0,0,0,0,0,0,0,0,59,Application Development Platform (Native Mobile + Web Apps),0
@@ -2622,7 +2607,6 @@ Threadable makes group email less noisy and more…",1
 23634,Ollama,Winter 2021,Active,Winter,B2B,B2B -> Infrastructure,2021,1,1,0,0,0,0,0,0,0,0,3,46,Get up and running with large language models.,0
 23635,Kanda,Winter 2021,Active,Winter,Fintech,Fintech -> Credit and Lending,2021,0,0,0,0,1,1,0,0,0,0,3,30,Affirm for general contractors,0
 23636,Humance,Winter 2021,Active,Winter,Real Estate and Construction,Real Estate and Construction -> Construction,2021,0,0,0,1,0,0,0,0,0,0,4,56,AI that keeps complex construction projects on schedule.,0
-23638,Journey,Winter 2021,Acquired,Winter,B2B,B2B -> Sales,2021,0,0,0,1,1,0,0,0,0,0,3,69,No code platform for sales to tell better stories and win more deals.,0
 23640,eqtble,Winter 2021,Acquired,Winter,B2B,B2B -> Human Resources,2021,1,0,0,1,1,0,0,0,0,0,3,40,Turning HR data into actionable insights,0
 23642,Meru.com,Winter 2021,Active,Winter,B2B,B2B -> Retail,2021,0,0,0,0,0,1,1,0,0,0,2,43,The one-stop-shop for auto-parts in Mexico.,0
 23645,Flux,Winter 2021,Active,Winter,Fintech,Fintech -> Payments,2021,0,0,0,0,0,0,0,0,0,0,2,65,Cross border Payments infrastructure for internet businesses and…,0
@@ -2630,7 +2614,6 @@ Threadable makes group email less noisy and more…",1
 23659,Zage,Summer 2021,Inactive,Summer,Fintech,Fintech,2021,1,1,0,0,0,1,0,0,0,0,1,28,Pay by bank and earn rewards,1
 23661,Kiwify,Winter 2021,Active,Winter,Education,Education,2021,0,0,0,0,0,0,0,0,0,0,1,28,Create & sell online courses,0
 23727,Hyperseed,Summer 2021,Inactive,Summer,B2B,B2B -> Finance and Accounting,2021,1,1,0,1,1,1,0,0,0,0,5,18,Zapier for billing,1
-23776,Palla,Summer 2021,Active,Summer,Fintech,Fintech -> Payments,2021,0,0,0,0,0,0,0,0,0,0,0,25,P2P Cross border payments,0
 23777,Cococart,Summer 2021,Active,Summer,B2B,B2B,2021,0,0,0,1,1,0,0,0,0,0,3,43,Empowering local businesses to sell online.,0
 23780,PaletteHQ,Summer 2021,Active,Summer,B2B,B2B -> Sales,2021,0,0,0,1,1,0,0,0,0,0,3,46,Manage sales commissions and sales performance,0
 23781,Openlayer,Summer 2021,Active,Summer,B2B,"B2B -> Engineering, Product and Design",2021,1,1,0,1,0,0,0,0,0,0,5,36,The complete AI governance platform.,0
@@ -2656,7 +2639,6 @@ Threadable makes group email less noisy and more…",1
 23946,Legion Health,Summer 2021,Active,Summer,Healthcare,Healthcare -> Consumer Health and Wellness,2021,1,1,0,0,0,0,0,0,0,1,5,23,Autonomous medical care,0
 23947,Odys Aviation,Summer 2021,Active,Summer,Industrials,Industrials -> Aviation and Space,2021,1,0,0,0,0,0,0,0,0,0,3,56,Vertical takeoff and landing aircraft for major airlines,0
 23948,Superwall,Summer 2021,Active,Summer,B2B,"B2B -> Engineering, Product and Design",2021,1,0,0,0,0,0,0,0,0,0,3,69,Subscription infrastructure & paywall experimentation for mobile apps,0
-23950,Pipekit,Summer 2021,Active,Summer,B2B,B2B -> Infrastructure,2021,0,0,0,0,0,0,0,0,0,0,5,50,Pipekit scales data & AI pipelines for enterprises,0
 23951,Mindstate Design Labs,Summer 2021,Active,Summer,Healthcare,Healthcare -> Drug Discovery and Delivery,2021,1,1,0,0,0,0,0,0,0,0,4,59,Programmable biology company for psychoactive effect design,0
 23952,Yummy,Summer 2021,Active,Summer,Consumer,Consumer,2021,1,0,0,0,1,0,1,0,0,0,4,28,The everything app for LATAM,0
 23953,Hive Health,Summer 2021,Active,Summer,Healthcare,Healthcare,2021,0,0,0,0,0,1,0,0,0,0,5,53,Simplified digital health insurance for Filipino SMBs,0
@@ -2959,7 +2941,6 @@ Threadable makes group email less noisy and more…",1
 24754,Plai,Summer 2021,Active,Summer,B2B,B2B -> Marketing,2021,1,0,0,0,0,0,0,0,0,0,2,66,"Create, launch, and optimize Facebook ads and ads on 10+ platforms",0
 24756,Hirebolt,Summer 2021,Active,Summer,B2B,B2B -> Human Resources,2021,0,0,0,0,0,0,0,0,0,0,2,40,AI engineering capacity. Made simple. ⚡️,0
 24759,Phykos,Summer 2021,Active,Summer,Industrials,Industrials -> Climate,2021,1,1,0,0,0,0,0,0,0,0,2,41,Growing seaweed to stabilize the climate.,0
-24760,Therify,Summer 2021,Active,Summer,B2B,B2B -> Human Resources,2021,0,0,0,0,0,0,0,0,0,0,0,41,Inclusive mental healthcare for companies,0
 24762,Canopi,Summer 2021,Inactive,Summer,B2B,B2B,2021,1,1,0,0,0,0,0,0,0,0,3,45,API to measure and eliminate carbon emissions,1
 24773,Crew,Summer 2021,Active,Summer,B2B,B2B -> Recruiting and Talent,2021,0,0,0,0,0,0,0,0,0,0,4,48,Next Gen ATS/CRM for Modern Recruitment Agencies,0
 24774,Opkit,Summer 2021,Inactive,Summer,Healthcare,Healthcare -> Healthcare IT,2021,1,0,0,0,1,0,0,0,0,1,5,45,AI phone calls for the US healthcare industry,1
@@ -2981,7 +2962,6 @@ Threadable makes group email less noisy and more…",1
 24839,Talentdrop,Summer 2021,Inactive,Summer,B2B,B2B -> Recruiting and Talent,2021,1,1,0,0,1,0,1,0,0,0,3,26,Your personal hiring page.,1
 24840,VedaBio,Summer 2021,Active,Summer,Healthcare,Healthcare -> Diagnostics,2021,1,0,0,0,0,0,0,0,0,0,1,51,CRISPR powered Diagnostics with results in minutes.,0
 24841,Aviator,Summer 2021,Active,Summer,B2B,"B2B -> Engineering, Product and Design",2021,1,1,0,1,1,0,0,0,0,0,3,65,"Code review, merge queue and releases for teams shipping with AI…",0
-24842,FirstIgnite,Summer 2021,Acquired,Summer,B2B,B2B,2021,0,0,0,0,0,0,0,0,0,0,0,60,AI-Powered Business Development for Scientific Organizations,0
 24843,OneShop,Summer 2021,Inactive,Summer,Consumer,Consumer,2021,1,1,0,0,1,0,0,0,0,0,2,36,List on multiple resale marketplaces,1
 24845,Verano Health,Summer 2021,Acquired,Summer,Healthcare,Healthcare,2021,1,1,1,0,0,0,0,0,0,0,3,66,Nonprofit telehealth coaches for underserved Americans on Medicaid,0
 24846,Datlo,Summer 2021,Active,Summer,B2B,B2B -> Analytics,2021,0,0,0,1,1,0,0,0,0,0,3,60,Datlo helps companies increase sales and expand through data,0

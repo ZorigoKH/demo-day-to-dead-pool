@@ -1,7 +1,8 @@
-model,train_accuracy,test_accuracy,precision,recall,log_loss,gain_at_20,lift_at_20
-Baseline,0.741,0.74,0.0,0.0,0.573,0.2,1.0
-Logistic regression,0.743,0.732,0.4,0.064,0.57,0.263,1.314
-Decision tree,0.741,0.74,0.0,0.0,0.57,0.27,1.352
-Random forest,0.759,0.734,0.423,0.071,0.575,0.282,1.41
-XGBoost,0.747,0.737,0.458,0.071,0.574,0.282,1.41
-Ensemble,0.749,0.737,0.444,0.051,0.572,0.269,1.346
+model,train_accuracy,test_accuracy,train_log_loss,precision,recall,log_loss,roc_auc,lift_pooled,gain_within_year,lift_within_year
+Baseline,0.741,0.74,0.572,0.0,0.0,0.573,0.5,1.0,0.2,1.0
+Logistic regression,0.74,0.745,0.536,0.714,0.032,0.545,0.644,1.658,0.327,1.635
+Decision tree,0.741,0.74,0.549,0.0,0.0,0.55,0.62,1.648,0.309,1.543
+Random forest,0.75,0.749,0.511,0.857,0.039,0.545,0.638,1.742,0.333,1.665
+XGBoost,0.745,0.742,0.52,0.571,0.026,0.546,0.643,1.677,0.339,1.694
+Year only (reference),0.741,0.74,0.563,0.0,0.0,0.569,0.562,1.222,0.2,1.0
+Ensemble,0.744,0.747,0.522,1.0,0.026,0.545,0.643,1.71,0.323,1.613
