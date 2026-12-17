@@ -26,14 +26,14 @@ XGB_BASE = dict(eval_metric="logloss", learning_rate=0.03, subsample=0.8,
 
 
 def make_preprocessor(numeric=F.NUMERIC_FEATURES, flags=F.BINARY_FEATURES,
-                      scale=True, text=False):
+                      scale=True, text=False, categorical=F.CATEGORICAL_FEATURES):
     """Turn the raw columns into numbers a model can use.
 
     Categories -> 0/1 columns. Numbers -> scaled (only if scale=True).
     Flags pass through. Pitch words -> 0/1 columns (only if text=True).
     """
     parts = [
-        (OneHotEncoder(handle_unknown="ignore"), F.CATEGORICAL_FEATURES),
+        (OneHotEncoder(handle_unknown="ignore"), categorical),
         (StandardScaler() if scale else "passthrough", numeric),
         ("passthrough", flags),
     ]
@@ -55,18 +55,19 @@ def clean_names(pipe):
             else "word_" + n.split("__", 1)[1] for n in names]
 
 
-def make_model(kind, tuned):
-    """Build one of the model types on the fixed launch facts, with tuned settings.
+def make_model(kind, tuned, **prep):
+    """Build one of the model types on the launch facts, with tuned settings.
 
     kind: 'Logistic regression', 'Random forest', 'XGBoost', or 'Ensemble'
     (for 'Ensemble', tuned holds the settings of the three single models).
+    prep: optional preprocessing changes, e.g. categorical=[...] to drop a category column.
     """
     if kind == "Logistic regression":
-        return make_pipeline(LogisticRegression(**LOGIT_BASE, **tuned), scale=True)
+        return make_pipeline(LogisticRegression(**LOGIT_BASE, **tuned), scale=True, **prep)
     if kind == "Random forest":
-        return make_pipeline(RandomForestClassifier(**FOREST_BASE, **tuned), scale=False)
+        return make_pipeline(RandomForestClassifier(**FOREST_BASE, **tuned), scale=False, **prep)
     if kind == "XGBoost":
-        return make_pipeline(XGBClassifier(**XGB_BASE, **tuned), scale=False)
+        return make_pipeline(XGBClassifier(**XGB_BASE, **tuned), scale=False, **prep)
     if kind == "Ensemble":
         return VotingClassifier([
             ("logit", make_model("Logistic regression", tuned["Logistic regression"])),

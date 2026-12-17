@@ -190,9 +190,9 @@ with st.sidebar:
     )
     st.metric("Average shut-down rate, 2010-2021", f"{base_rate:.1%}")
     st.write(
-        f"The model ({bundle['model_name']}) uses only facts fixed at launch: batch, "
-        "industry and location. Within a batch year, its riskiest 20% shut down at about "
-        "**1.4-1.5 times the average rate**. It cannot say which single company will fail."
+        f"The model ({bundle['model_name']}) uses only launch facts: its batch, "
+        "and the industry and location listed for it. Within a batch year, its riskiest 20% shut down at about "
+        "**about 1.5 times the average rate** in cross-validation. It cannot say which single company will fail."
     )
     st.caption(f"Model: {bundle['model_name']} ({bundle['source']})")
 
@@ -244,9 +244,9 @@ year_rate = year_rates[batch_year]
 
 if risk >= threshold:
     color, badge = "#ef5350", f"In the riskiest 20% of {batch_year}"
-    verdict = (f"This profile is in the riskiest 20% of the {batch_year} startups. In testing, "
-               "startups flagged this way shut down at about 1.4-1.5 times the average "
-               "rate.")
+    verdict = (f"This profile is in the riskiest 20% of the {batch_year} startups. In "
+               "cross-validation, startups flagged this way shut down at about 1.5 times "
+               "the average rate.")
 elif risk > year_rate:
     color, badge = "#ffb300", f"Above the {batch_year} average"
     verdict = (f"Riskier than the average {batch_year} startup, but below that year's "
@@ -306,7 +306,7 @@ with right:
     with st.expander("How this works"):
         st.write(
             "A startup counts as shut down if YC lists it as Inactive. Inputs are only "
-            "facts fixed at launch. Fields that describe the company today, such as team "
+            "launch facts. Fields that describe the company today, such as team "
             "size, hiring, tags or the pitch, were left out because they partly give the "
             "answer away. Batch years are limited to 2010-2021, the years the model was "
             "trained on; newer batches look safer partly because they have had less time "

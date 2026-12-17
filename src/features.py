@@ -4,8 +4,8 @@ One row = one Y Combinator startup.
 Target: shut_down = 1 if the YC directory lists the company as Inactive,
         0 if it is Active, Acquired or Public.
 
-The model only uses facts fixed when the startup finished YC: its batch,
-industry and location. Fields that describe the company today, such as team
+The model only uses facts about the startup at launch: its batch, and the
+industry and location listed for it (today's labels, treated as launch facts). Fields that describe the company today, such as team
 size or whether it is hiring, would give the answer away, so they are listed
 in LEAKY_COLUMNS and never used. Tags and the one-line pitch are also left out
 of the model, because companies that are still running keep editing them.
@@ -55,7 +55,7 @@ BAY_AREA_CITIES = [
 # Subindustries with fewer startups than this are grouped as "Other".
 MIN_SUBINDUSTRY_SIZE = 20
 
-# Model inputs: facts fixed when the startup went through YC.
+# Model inputs: launch facts (batch, plus today's industry and location labels).
 CATEGORICAL_FEATURES = ["season", "industry", "subindustry"]
 NUMERIC_FEATURES = ["batch_year"]
 BINARY_FEATURES = ["us_based", "bay_area", "nonprofit"]
